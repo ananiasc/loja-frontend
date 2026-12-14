@@ -10,8 +10,8 @@ describe('FaixaMarcasComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(FaixaMarcasComponent);
     fixture.componentRef.setInput('marcas', [
-      { nome: 'Versace', logoUrl: '/imagens/marcas/versace.svg' },
-      { nome: 'Zara', logoUrl: null },
+      { nome: 'Versace', logo: 'versace.svg' },
+      { nome: 'Zara', logo: null },
     ]);
     elemento = fixture.nativeElement;
   });
@@ -21,10 +21,22 @@ describe('FaixaMarcasComponent', () => {
     await fixture.whenStable();
     const [versace, zara] = Array.from(elemento.querySelectorAll('li'));
     const logo = versace.querySelector('img')!;
-    expect(logo.getAttribute('src')).toBe(`${environment.baseUrl}/imagens/marcas/versace.svg`);
+    expect(logo.getAttribute('src')).toBe(`${environment.baseUrl}/imagens/versace.svg`);
     expect(logo.alt).toBe('Versace');
     expect(zara.querySelector('img')).toBeNull();
     expect(zara.textContent!.trim()).toBe('Zara');
+  });
+
+  it('troca pelo nome o logo que falha', async () => {
+    fixture.componentRef.setInput('estado', EstadoCarga.PRONTO);
+    await fixture.whenStable();
+    const versace = elemento.querySelector('li')!;
+    const logo = versace.querySelector('img')!;
+    expect(versace.textContent!.trim()).toBe('');
+    logo.dispatchEvent(new Event('error'));
+    await fixture.whenStable();
+    expect(logo.style.display).toBe('none');
+    expect(versace.textContent!.trim()).toBe('Versace');
   });
 
   it('pede para tentar de novo quando as marcas falham', async () => {

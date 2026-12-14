@@ -17,7 +17,7 @@ describe('InstitucionalService', () => {
   });
 
   it('busca estatísticas e marcas', () => {
-    const corpo = { estatisticas: [], marcas: [{ nome: 'Zara', logoUrl: null }] };
+    const corpo = { estatisticas: [], marcas: [{ nome: 'Zara', logo: null }] };
     const proximo = vi.fn();
     get.mockReturnValue(of(corpo));
     service.buscar().subscribe(proximo);

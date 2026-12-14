@@ -4,8 +4,18 @@
       <ul>
         @for (marca of marcas(); track marca.nome) {
           <li>
-            @if (marca.logoUrl; as logo) {
-              <img [src]="logo | urlImagem" [alt]="marca.nome" height="34" loading="lazy" />
+            @if (marca.logo; as logo) {
+              <img
+                appFalhaImagem
+                #imagem="falhaImagem"
+                [src]="logo | urlImagem"
+                [alt]="marca.nome"
+                height="34"
+                loading="lazy"
+              />
+              @if (imagem.falhou()) {
+                {{ marca.nome }}
+              }
             } @else {
               {{ marca.nome }}
             }

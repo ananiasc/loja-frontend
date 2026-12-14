@@ -30,7 +30,8 @@
     </div>
     <div class="foto">
       <img
-        ngSrc="/images/topo.avif"
+        appFalhaImagem
+        [ngSrc]="imagemTopo | urlImagem"
         alt="Man and woman wearing dark denim jackets and glasses"
         fill
         priority

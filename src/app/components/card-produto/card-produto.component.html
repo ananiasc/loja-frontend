@@ -1,9 +1,10 @@
 @let item = produto();
 <article>
   <div class="foto">
-    @if (item.imagemUrl; as imagem) {
+    @if (item.imagem; as nome) {
       <img
-        [src]="imagem | urlImagem"
+        appFalhaImagem
+        [src]="nome | urlImagem"
         alt=""
         width="295"
         height="298"

@@ -17,7 +17,7 @@ describe('EstiloService', () => {
   });
 
   it('busca os estilos', () => {
-    const corpo = [{ nome: 'Casual', slug: 'casual', imagemUrl: null }];
+    const corpo = [{ nome: 'Casual', slug: 'casual', imagem: null }];
     const proximo = vi.fn();
     get.mockReturnValue(of(corpo));
     service.listar().subscribe(proximo);

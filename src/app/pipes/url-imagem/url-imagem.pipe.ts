@@ -3,7 +3,7 @@ import { environment } from '../../environments/environment';
 
 @Pipe({ name: 'urlImagem' })
 export class UrlImagemPipe implements PipeTransform {
-  transform(caminho: string): string {
-    return `${environment.baseUrl}${caminho}`;
+  transform(nome: string): string {
+    return `${environment.baseUrl}/imagens/${encodeURIComponent(nome)}`;
   }
 }

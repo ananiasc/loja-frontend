@@ -12,7 +12,7 @@ const PRODUTO: ProdutoDto = {
   percentualDesconto: 8,
   nota: 3.5,
   disponivel: true,
-  imagemUrl: '/imagens/produtos/1.avif',
+  imagem: '1.avif',
   categoria: { id: 1, nome: 'Jeans', slug: 'jeans' },
 };
 
@@ -35,8 +35,18 @@ describe('CardProdutoComponent', () => {
 
   it('carrega a imagem da API só quando necessário', async () => {
     const imagem = (await renderizar()).querySelector('img')!;
-    expect(imagem.getAttribute('src')).toBe(`${environment.baseUrl}/imagens/produtos/1.avif`);
+    expect(imagem.getAttribute('src')).toBe(`${environment.baseUrl}/imagens/1.avif`);
     expect(imagem.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('fica com o fundo vazio quando a imagem falha', async () => {
+    const elemento = await renderizar();
+    const imagem = elemento.querySelector('img')!;
+    imagem.dispatchEvent(new Event('error'));
+    TestBed.tick();
+    expect(imagem.style.display).toBe('none');
+    expect(elemento.querySelector('.foto')).not.toBeNull();
+    expect(elemento.querySelector('h3')!.textContent!.trim()).toBe('Skinny Fit Jeans');
   });
 
   it('mostra centavos só quando existem e omite o que o produto não tem', async () => {
@@ -44,7 +54,7 @@ describe('CardProdutoComponent', () => {
       preco: 79.9,
       precoOriginal: null,
       percentualDesconto: null,
-      imagemUrl: null,
+      imagem: null,
     });
     expect(elemento.querySelector('.precos')!.textContent!.trim()).toBe('$79.90');
     expect(elemento.querySelector('img, s, .desconto')).toBeNull();

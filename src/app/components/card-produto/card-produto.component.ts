@@ -1,5 +1,6 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
+import { FalhaImagemDirective } from '../../directives/falha-imagem/falha-imagem.directive';
 import { LinkVazioDirective } from '../../directives/link-vazio/link-vazio.directive';
 import { ProdutoDto } from '../../interfaces/produto/produto.dto';
 import { UrlImagemPipe } from '../../pipes/url-imagem/url-imagem.pipe';
@@ -7,7 +8,13 @@ import { EstrelasComponent } from '../estrelas/estrelas.component';
 
 @Component({
   selector: 'app-card-produto',
-  imports: [CurrencyPipe, EstrelasComponent, LinkVazioDirective, UrlImagemPipe],
+  imports: [
+    CurrencyPipe,
+    EstrelasComponent,
+    FalhaImagemDirective,
+    LinkVazioDirective,
+    UrlImagemPipe,
+  ],
   templateUrl: './card-produto.component.html',
   styleUrl: './card-produto.component.scss',
 })

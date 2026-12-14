@@ -5,8 +5,15 @@
       <li>
         <a appLinkVazio>
           <h3>{{ estilo.nome }}</h3>
-          @if (estilo.imagemUrl; as imagem) {
-            <img [src]="imagem | urlImagem" alt="" height="289" loading="lazy" decoding="async" />
+          @if (estilo.imagem; as imagem) {
+            <img
+              appFalhaImagem
+              [src]="imagem | urlImagem"
+              alt=""
+              height="289"
+              loading="lazy"
+              decoding="async"
+            />
           }
         </a>
       </li>

@@ -21,7 +21,7 @@ const SECOES: SecaoDto[] = [
 
 const INSTITUCIONAL = {
   estatisticas: [{ valor: '200+', rotulo: 'International Brands' }],
-  marcas: [{ nome: 'Zara', logoUrl: null }],
+  marcas: [{ nome: 'Zara', logo: null }],
 };
 
 const produto = (id: number): ProdutoDto => ({
@@ -33,7 +33,7 @@ const produto = (id: number): ProdutoDto => ({
   percentualDesconto: null,
   nota: 4.5,
   disponivel: true,
-  imagemUrl: null,
+  imagem: null,
   categoria: { id: 1, nome: 'Jeans', slug: 'jeans' },
 });
 
@@ -114,7 +114,7 @@ describe('HomepageComponent', () => {
       await carregarSecao(0);
       await falhar('/api/secoes/new-arrivals/produtos?limite=4');
       await carregarSecao(2);
-      await responder('/api/estilos', [{ nome: 'Casual', slug: 'casual', imagemUrl: null }]);
+      await responder('/api/estilos', [{ nome: 'Casual', slug: 'casual', imagem: null }]);
       expect(secao(0).querySelector('[role="alert"]')).not.toBeNull();
       expect(secao(2).querySelector('h3')!.textContent).toBe('Casual');
 

@@ -1,4 +1,4 @@
 export interface MarcaDto {
   nome: string;
-  logoUrl: string | null;
+  logo: string | null;
 }

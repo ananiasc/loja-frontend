@@ -9,6 +9,6 @@ export interface ProdutoDto {
   percentualDesconto: number | null;
   nota: number;
   disponivel: boolean;
-  imagemUrl: string | null;
+  imagem: string | null;
   categoria: CategoriaDto;
 }

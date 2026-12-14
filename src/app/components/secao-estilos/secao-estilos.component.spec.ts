@@ -14,8 +14,8 @@ const SECAO: SecaoDto = {
 };
 
 const ITENS: EstiloDto[] = [
-  { nome: 'Casual', slug: 'casual', imagemUrl: '/imagens/estilos/casual.avif' },
-  { nome: 'Formal', slug: 'formal', imagemUrl: null },
+  { nome: 'Casual', slug: 'casual', imagem: 'casual.avif' },
+  { nome: 'Formal', slug: 'formal', imagem: null },
 ];
 
 describe('SecaoEstilosComponent', () => {
@@ -53,10 +53,20 @@ describe('SecaoEstilosComponent', () => {
     const [casual, formal] = Array.from(elemento.querySelectorAll('li'));
     expect(casual.querySelector('h3')!.textContent).toBe('Casual');
     expect(casual.querySelector('img')!.getAttribute('src')).toBe(
-      `${environment.baseUrl}/imagens/estilos/casual.avif`,
+      `${environment.baseUrl}/imagens/casual.avif`,
     );
     expect(formal.querySelector('h3')!.textContent).toBe('Formal');
     expect(formal.querySelector('img')).toBeNull();
+  });
+
+  it('mantém só o nome do estilo quando a imagem falha', async () => {
+    await responder(ITENS);
+    const casual = elemento.querySelector('li')!;
+    const imagem = casual.querySelector('img')!;
+    imagem.dispatchEvent(new Event('error'));
+    await fixture.whenStable();
+    expect(imagem.style.display).toBe('none');
+    expect(casual.querySelector('h3')!.textContent).toBe('Casual');
   });
 
   it('mostra o estado vazio', async () => {

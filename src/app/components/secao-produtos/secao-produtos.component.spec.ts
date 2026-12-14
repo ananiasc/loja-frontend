@@ -21,7 +21,7 @@ const ITENS: ProdutoDto[] = [1, 2].map((id) => ({
   percentualDesconto: null,
   nota: 4.5,
   disponivel: true,
-  imagemUrl: null,
+  imagem: null,
   categoria: { id: 1, nome: 'Jeans', slug: 'jeans' },
 }));
 
