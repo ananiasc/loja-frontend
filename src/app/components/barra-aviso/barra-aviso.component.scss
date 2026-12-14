@@ -1,0 +1,56 @@
+.faixa {
+  background: var(--cor-faixa);
+  color: #fff;
+}
+
+.conteudo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+}
+
+p {
+  padding: 6px 20px;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+}
+
+a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button {
+  position: absolute;
+  right: -6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+app-icone {
+  width: 16px;
+  height: 16px;
+}
+
+@media (min-width: 1024px) {
+  .conteudo {
+    min-height: 38px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 19px;
+  }
+
+  app-icone {
+    width: 20px;
+    height: 20px;
+  }
+}

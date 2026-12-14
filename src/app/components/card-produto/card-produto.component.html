@@ -1,0 +1,29 @@
+@let item = produto();
+<article>
+  <div class="foto">
+    @if (item.imagemUrl; as imagem) {
+      <img
+        [src]="imagem | urlImagem"
+        alt=""
+        width="295"
+        height="298"
+        loading="lazy"
+        decoding="async"
+      />
+    }
+  </div>
+  <h3>
+    <a appLinkVazio>{{ item.nome }}</a>
+  </h3>
+  <app-estrelas [nota]="item.nota" [mostrarValor]="true" />
+  <p class="precos">
+    <span>{{ item.preco | currency: 'USD' : 'symbol' : formato(item.preco) }}</span>
+    @if (item.precoOriginal; as original) {
+      <span class="so-leitor">Original price:</span>
+      <s>{{ original | currency: 'USD' : 'symbol' : formato(original) }}</s>
+    }
+    @if (item.percentualDesconto; as desconto) {
+      <span class="desconto">-{{ desconto }}%</span>
+    }
+  </p>
+</article>

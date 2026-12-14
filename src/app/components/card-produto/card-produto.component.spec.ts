@@ -1,0 +1,52 @@
+import { TestBed } from '@angular/core/testing';
+import { environment } from '../../environments/environment';
+import { ProdutoDto } from '../../interfaces/produto/produto.dto';
+import { CardProdutoComponent } from './card-produto.component';
+
+const PRODUTO: ProdutoDto = {
+  id: 1,
+  nome: 'Skinny Fit Jeans',
+  descricao: null,
+  preco: 240,
+  precoOriginal: 260,
+  percentualDesconto: 8,
+  nota: 3.5,
+  disponivel: true,
+  imagemUrl: '/imagens/produtos/1.avif',
+  categoria: { id: 1, nome: 'Jeans', slug: 'jeans' },
+};
+
+describe('CardProdutoComponent', () => {
+  const renderizar = async (dados: Partial<ProdutoDto> = {}): Promise<HTMLElement> => {
+    const fixture = TestBed.createComponent(CardProdutoComponent);
+    fixture.componentRef.setInput('produto', { ...PRODUTO, ...dados });
+    await fixture.whenStable();
+    return fixture.nativeElement;
+  };
+
+  it('mostra nome, nota, preços e desconto', async () => {
+    const elemento = await renderizar();
+    expect(elemento.querySelector('h3')!.textContent!.trim()).toBe('Skinny Fit Jeans');
+    expect(elemento.querySelector('.valor')!.textContent).toBe('3.5/5');
+    expect(elemento.querySelector('.precos')!.textContent).toContain('$240');
+    expect(elemento.querySelector('s')!.textContent).toBe('$260');
+    expect(elemento.querySelector('.desconto')!.textContent).toBe('-8%');
+  });
+
+  it('carrega a imagem da API só quando necessário', async () => {
+    const imagem = (await renderizar()).querySelector('img')!;
+    expect(imagem.getAttribute('src')).toBe(`${environment.baseUrl}/imagens/produtos/1.avif`);
+    expect(imagem.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('mostra centavos só quando existem e omite o que o produto não tem', async () => {
+    const elemento = await renderizar({
+      preco: 79.9,
+      precoOriginal: null,
+      percentualDesconto: null,
+      imagemUrl: null,
+    });
+    expect(elemento.querySelector('.precos')!.textContent!.trim()).toBe('$79.90');
+    expect(elemento.querySelector('img, s, .desconto')).toBeNull();
+  });
+});

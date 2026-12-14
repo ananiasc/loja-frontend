@@ -1,0 +1,17 @@
+<h2 class="titulo titulo-secao">{{ secao().titulo }}</h2>
+@if (estado() === EstadoCarga.PRONTO) {
+  <ul>
+    @for (estilo of estilos(); track estilo.slug) {
+      <li>
+        <a appLinkVazio>
+          <h3>{{ estilo.nome }}</h3>
+          @if (estilo.imagemUrl; as imagem) {
+            <img [src]="imagem | urlImagem" alt="" height="289" loading="lazy" decoding="async" />
+          }
+        </a>
+      </li>
+    }
+  </ul>
+} @else {
+  <app-aviso-estado assunto="styles" [estado]="estado()" (tentarNovamente)="carregarEstilos()" />
+}

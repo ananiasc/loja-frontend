@@ -1,0 +1,18 @@
+@switch (estado()) {
+  @case (EstadoCarga.CARREGANDO) {
+    <div class="esqueleto" role="status">
+      <span class="so-leitor">Loading {{ assunto() }}</span>
+    </div>
+  }
+  @case (EstadoCarga.ERRO) {
+    <div class="mensagem" role="alert">
+      <p>We couldn't load {{ assunto() }}.</p>
+      <button type="button" (click)="tentarNovamente.emit()">Try again</button>
+    </div>
+  }
+  @case (EstadoCarga.VAZIO) {
+    <div class="mensagem">
+      <p>No {{ assunto() }} available right now.</p>
+    </div>
+  }
+}

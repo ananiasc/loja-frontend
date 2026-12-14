@@ -1,0 +1,10 @@
+@if (visivel()) {
+  <aside class="faixa" aria-label="Announcement">
+    <div class="conteudo">
+      <p>Sign up and get 20% off to your first order. <a appLinkVazio>Sign Up Now</a></p>
+      <button type="button" aria-label="Close announcement" (click)="visivel.set(false)">
+        <app-icone nome="fechar" />
+      </button>
+    </div>
+  </aside>
+}

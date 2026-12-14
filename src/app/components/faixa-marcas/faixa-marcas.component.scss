@@ -1,0 +1,52 @@
+section {
+  background: var(--cor-faixa);
+  color: #fff;
+}
+
+.conteudo {
+  display: flex;
+  min-height: 146px;
+  padding-block: 32px;
+}
+
+ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 22px 24px;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  height: 23px;
+  font-family: Didot, 'Bodoni MT', 'Times New Roman', serif;
+  font-size: 28px;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+img {
+  width: auto;
+  height: 100%;
+}
+
+@media (min-width: 1024px) {
+  .conteudo {
+    min-height: 122px;
+  }
+
+  ul {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+
+  li {
+    height: 34px;
+    font-size: clamp(30px, 2.9vw, 42px);
+    line-height: 34px;
+  }
+}

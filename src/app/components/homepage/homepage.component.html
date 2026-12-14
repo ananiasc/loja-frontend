@@ -1,0 +1,50 @@
+<app-topo
+  [estatisticas]="estatisticas()"
+  [estado]="estadoEstatisticas()"
+  (tentarNovamente)="carregarInstitucional()"
+/>
+<app-faixa-marcas
+  [marcas]="marcas()"
+  [estado]="estadoMarcas()"
+  (tentarNovamente)="carregarInstitucional()"
+/>
+
+@for (bloco of blocos(); track bloco.secao.slug) {
+  <section
+    [attr.aria-label]="bloco.secao.titulo"
+    [class]="bloco.secao.tipo.toLowerCase()"
+    [class.com-divisor]="bloco.comDivisor"
+  >
+    @switch (bloco.secao.tipo) {
+      @case (TipoSecao.PRODUTOS) {
+        @defer (on viewport) {
+          <app-secao-produtos [secao]="bloco.secao" />
+        } @placeholder {
+          <app-reserva-secao [titulo]="bloco.secao.titulo" />
+        }
+      }
+      @case (TipoSecao.ESTILOS) {
+        @defer (on viewport) {
+          <app-secao-estilos [secao]="bloco.secao" />
+        } @placeholder {
+          <app-reserva-secao [titulo]="bloco.secao.titulo" />
+        }
+      }
+      @case (TipoSecao.AVALIACOES) {
+        @defer (on viewport) {
+          <app-secao-avaliacoes [secao]="bloco.secao" />
+        } @placeholder {
+          <app-reserva-secao [titulo]="bloco.secao.titulo" />
+        }
+      }
+    }
+  </section>
+} @empty {
+  <section class="sem-secoes conteudo">
+    <app-aviso-estado
+      assunto="sections"
+      [estado]="estadoSecoes()"
+      (tentarNovamente)="carregarSecoes()"
+    />
+  </section>
+}

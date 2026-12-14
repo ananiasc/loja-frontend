@@ -1,0 +1,41 @@
+<div class="cabeca conteudo">
+  <h2 class="titulo titulo-secao">{{ secao().titulo }}</h2>
+  @if (estado() === EstadoCarga.PRONTO) {
+    <div class="setas">
+      <button type="button" aria-label="Previous reviews" (click)="mover(-1)">
+        <app-icone nome="anterior" />
+      </button>
+      <button type="button" aria-label="Next reviews" (click)="mover(1)">
+        <app-icone nome="proximo" />
+      </button>
+    </div>
+  }
+</div>
+@if (estado() === EstadoCarga.PRONTO) {
+  <div class="janela">
+    <ul #trilho tabindex="0" aria-label="Customer reviews">
+      @for (avaliacao of avaliacoes(); track avaliacao.id) {
+        <li>
+          <app-estrelas [nota]="avaliacao.nota" />
+          <h3>
+            {{ avaliacao.autor }}
+            @if (avaliacao.verificado) {
+              <svg viewBox="0 0 24 24" role="img" aria-label="Verified customer">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M7.8 12.4l2.8 2.7 5.6-5.8" />
+              </svg>
+            }
+          </h3>
+          <p>“{{ avaliacao.texto }}”</p>
+        </li>
+      }
+    </ul>
+  </div>
+} @else {
+  <app-aviso-estado
+    class="conteudo"
+    assunto="reviews"
+    [estado]="estado()"
+    (tentarNovamente)="carregarAvaliacoes()"
+  />
+}

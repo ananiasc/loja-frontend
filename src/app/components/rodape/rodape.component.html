@@ -1,0 +1,56 @@
+<footer>
+  <div class="conteudo">
+    <div class="principal">
+      <div class="marca">
+        <a class="logo titulo" appLinkVazio>Shop.co</a>
+        <p>
+          We have clothes that suits your style and which you’re proud to wear. From women to men.
+        </p>
+        <ul class="redes">
+          @for (rede of redes; track rede.nome) {
+            <li>
+              <a appLinkVazio [class]="rede.icone" [attr.aria-label]="rede.nome">
+                <img
+                  [src]="'/icons/' + rede.icone + '.svg'"
+                  alt=""
+                  width="14"
+                  height="14"
+                  loading="lazy"
+                />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+      @for (coluna of colunas; track coluna.titulo) {
+        <nav [attr.aria-label]="coluna.titulo">
+          <h2>{{ coluna.titulo }}</h2>
+          <ul>
+            @for (link of coluna.links; track link) {
+              <li>
+                <a appLinkVazio>{{ link }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+    <div class="final">
+      <p>Shop.co © 2000-2023, All Rights Reserved</p>
+      <ul class="pagamentos" aria-label="Payment methods">
+        @for (pagamento of pagamentos; track pagamento.nome) {
+          <li>
+            <img
+              [src]="'/icons/' + pagamento.icone + '.svg'"
+              [alt]="pagamento.nome"
+              [class]="pagamento.icone"
+              width="30"
+              height="30"
+              loading="lazy"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

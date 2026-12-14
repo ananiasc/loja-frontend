@@ -1,0 +1,32 @@
+:host {
+  --tamanho: 18.5px;
+  --intervalo: 5.3px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.desenho {
+  display: flex;
+  gap: var(--intervalo);
+  min-height: var(--tamanho);
+}
+
+svg {
+  width: var(--tamanho);
+  height: var(--tamanho);
+  fill: var(--cor-estrela);
+}
+
+.meia {
+  width: calc(var(--tamanho) / 2);
+}
+
+.valor {
+  font-size: 14px;
+  line-height: 19px;
+
+  span {
+    color: var(--cor-texto-suave);
+  }
+}

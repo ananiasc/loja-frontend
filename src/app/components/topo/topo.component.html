@@ -1,0 +1,40 @@
+<section aria-labelledby="titulo-topo">
+  <div class="quadro">
+    <div class="conteudo">
+      <div class="texto">
+        <h1 id="titulo-topo" class="titulo">Find clothes that matches your style</h1>
+        <p>
+          Browse through our diverse range of meticulously crafted garments, designed to bring out
+          your individuality and cater to your sense of style.
+        </p>
+        <a class="botao" appLinkVazio>Shop Now</a>
+        <div class="numeros">
+          @if (estado() === EstadoCarga.PRONTO) {
+            <ul>
+              @for (item of estatisticas(); track item.rotulo) {
+                <li>
+                  <strong>{{ item.valor }}</strong>
+                  <span>{{ item.rotulo }}</span>
+                </li>
+              }
+            </ul>
+          } @else {
+            <app-aviso-estado
+              assunto="store stats"
+              [estado]="estado()"
+              (tentarNovamente)="tentarNovamente.emit()"
+            />
+          }
+        </div>
+      </div>
+    </div>
+    <div class="foto">
+      <img
+        ngSrc="/images/topo.avif"
+        alt="Man and woman wearing dark denim jackets and glasses"
+        fill
+        priority
+      />
+    </div>
+  </div>
+</section>

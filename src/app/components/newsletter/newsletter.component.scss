@@ -1,0 +1,109 @@
+:host {
+  display: block;
+  background: linear-gradient(var(--cor-fundo) 46%, var(--cor-painel) 46%);
+}
+
+section {
+  padding: 32px 24px 28px;
+  border-radius: 20px;
+  background: var(--cor-faixa);
+  color: #fff;
+}
+
+h2 {
+  max-width: 300px;
+  font-size: 32px;
+  line-height: 35px;
+}
+
+.campos {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.email,
+.botao {
+  height: 42px;
+  border-radius: 62px;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+}
+
+.email {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 16px;
+
+  &:focus-within {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+}
+
+app-icone {
+  width: 20px;
+  height: 20px;
+  color: rgb(0 0 0 / 40%);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: rgb(0 0 0 / 40%);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  :host {
+    background: linear-gradient(var(--cor-fundo) 50%, var(--cor-painel) 50%);
+  }
+
+  section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 180px;
+    padding: 36px clamp(24px, 4.5vw, 64px);
+  }
+
+  h2 {
+    max-width: 551px;
+    font-size: clamp(28px, 2.8vw, 40px);
+    line-height: 1.125;
+  }
+
+  .campos {
+    flex: 0 0 min(349px, 45%);
+    gap: 14px;
+    margin-top: 0;
+  }
+
+  .email,
+  .botao {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .email {
+    height: 48px;
+  }
+
+  app-icone {
+    width: 24px;
+    height: 24px;
+  }
+}

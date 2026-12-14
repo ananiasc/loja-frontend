@@ -1,0 +1,158 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cabeca {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h2 {
+  text-align: left;
+}
+
+.setas {
+  display: flex;
+  gap: 16px;
+
+  button {
+    display: flex;
+  }
+}
+
+.janela {
+  position: relative;
+}
+
+ul {
+  display: flex;
+  gap: 20px;
+  padding-inline: max(var(--margem), (100% - var(--largura-conteudo)) / 2);
+  overflow-x: auto;
+  scroll-padding-inline: max(var(--margem), (100% - var(--largura-conteudo)) / 2);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+li {
+  flex: 0 0 100%;
+  min-height: 186px;
+  padding: 24px;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 20px;
+  scroll-snap-align: start;
+}
+
+app-estrelas {
+  --tamanho: 19.2px;
+  --intervalo: 5.5px;
+}
+
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 19px;
+}
+
+svg {
+  width: 19px;
+  height: 19px;
+
+  circle {
+    fill: var(--cor-verificado);
+  }
+
+  path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+li p {
+  margin-top: 8px;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+@media (min-width: 768px) {
+  li {
+    flex-basis: calc((100% - 20px) / 2);
+  }
+}
+
+@media (min-width: 1024px) {
+  :host {
+    gap: 40px;
+  }
+
+  li {
+    flex-basis: calc((100% - 40px) / 3);
+    min-height: 240px;
+    padding: 28px 32px;
+  }
+
+  app-estrelas {
+    --tamanho: 22.6px;
+    --intervalo: 6.5px;
+  }
+
+  h3 {
+    margin-top: 15px;
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  li p {
+    margin-top: 12px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .janela::before,
+  .janela::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 1;
+    width: calc((100% - var(--largura-conteudo)) / 2 - 10px);
+    backdrop-filter: blur(2px);
+    content: '';
+    pointer-events: none;
+  }
+
+  .janela::before {
+    left: 0;
+  }
+
+  .janela::after {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ul {
+    scroll-behavior: smooth;
+  }
+}

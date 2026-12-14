@@ -1,0 +1,23 @@
+<section aria-label="Brands">
+  <div class="conteudo">
+    @if (estado() === EstadoCarga.PRONTO) {
+      <ul>
+        @for (marca of marcas(); track marca.nome) {
+          <li>
+            @if (marca.logoUrl; as logo) {
+              <img [src]="logo | urlImagem" [alt]="marca.nome" height="34" loading="lazy" />
+            } @else {
+              {{ marca.nome }}
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <app-aviso-estado
+        assunto="brands"
+        [estado]="estado()"
+        (tentarNovamente)="tentarNovamente.emit()"
+      />
+    }
+  </div>
+</section>
