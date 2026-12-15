@@ -16,15 +16,15 @@ export class RodapeComponent {
   ];
 
   protected readonly colunas = [
-    { titulo: 'Company', links: ['About', 'Features', 'Works', 'Career'] },
+    { titulo: 'Empresa', links: ['Sobre', 'Funcionalidades', 'Projetos', 'Carreiras'] },
     {
-      titulo: 'Help',
-      links: ['Customer Support', 'Delivery Details', 'Terms & Conditions', 'Privacy Policy'],
+      titulo: 'Ajuda',
+      links: ['Atendimento', 'Detalhes da entrega', 'Termos e condições', 'Privacidade'],
     },
-    { titulo: 'FAQ', links: ['Account', 'Manage Deliveries', 'Orders', 'Payments'] },
+    { titulo: 'Dúvidas', links: ['Conta', 'Entregas', 'Pedidos', 'Pagamentos'] },
     {
-      titulo: 'Resources',
-      links: ['Free eBooks', 'Development Tutorial', 'How to - Blog', 'Youtube Playlist'],
+      titulo: 'Conteúdo',
+      links: ['E-books grátis', 'Tutoriais', 'Blog', 'Playlist no YouTube'],
     },
   ];
 

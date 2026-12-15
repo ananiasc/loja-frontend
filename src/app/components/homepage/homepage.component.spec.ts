@@ -146,9 +146,9 @@ describe('HomepageComponent', () => {
   it('explica quando não há seções, estatísticas nem marcas', async () => {
     await responder('/api/institucional', { estatisticas: [], marcas: [] });
     await responder('/api/secoes', []);
-    expect(elemento.textContent).toContain('No store stats available');
-    expect(elemento.textContent).toContain('No brands available');
-    expect(elemento.textContent).toContain('No sections available');
+    expect(elemento.textContent).toContain('Sem números da loja no momento');
+    expect(elemento.textContent).toContain('Sem marcas no momento');
+    expect(elemento.textContent).toContain('Sem seções no momento');
   });
 
   it('cancela as requisições pendentes ao ser destruído', () => {

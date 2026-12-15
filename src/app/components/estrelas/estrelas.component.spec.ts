@@ -24,10 +24,15 @@ describe('EstrelasComponent', () => {
 
   it('descreve a nota e só mostra o número quando pedido', async () => {
     const semValor = await renderizar(4);
-    expect(semValor.querySelector('[role="img"]')!.getAttribute('aria-label')).toBe(
-      'Rated 4 out of 5',
-    );
+    expect(semValor.querySelector('[role="img"]')!.getAttribute('aria-label')).toBe('Nota 4 de 5');
     expect(semValor.querySelector('.valor')).toBeNull();
-    expect((await renderizar(4, true)).querySelector('.valor')!.textContent).toBe('4.0/5');
+    expect((await renderizar(4, true)).querySelector('.valor')!.textContent).toBe('4,0/5');
+  });
+
+  it('usa vírgula decimal na descrição da nota', async () => {
+    const elemento = await renderizar(3.5);
+    expect(elemento.querySelector('[role="img"]')!.getAttribute('aria-label')).toBe(
+      'Nota 3,5 de 5',
+    );
   });
 });

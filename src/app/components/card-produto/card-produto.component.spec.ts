@@ -27,9 +27,9 @@ describe('CardProdutoComponent', () => {
   it('mostra nome, nota, preços e desconto', async () => {
     const elemento = await renderizar();
     expect(elemento.querySelector('h3')!.textContent!.trim()).toBe('Skinny Fit Jeans');
-    expect(elemento.querySelector('.valor')!.textContent).toBe('3.5/5');
-    expect(elemento.querySelector('.precos')!.textContent).toContain('$240');
-    expect(elemento.querySelector('s')!.textContent).toBe('$260');
+    expect(elemento.querySelector('.valor')!.textContent).toBe('3,5/5');
+    expect(elemento.querySelector('.precos')!.textContent).toContain('R$\u00a0240');
+    expect(elemento.querySelector('s')!.textContent).toBe('R$\u00a0260');
     expect(elemento.querySelector('.desconto')!.textContent).toBe('-8%');
   });
 
@@ -56,7 +56,7 @@ describe('CardProdutoComponent', () => {
       percentualDesconto: null,
       imagem: null,
     });
-    expect(elemento.querySelector('.precos')!.textContent!.trim()).toBe('$79.90');
+    expect(elemento.querySelector('.precos')!.textContent!.trim()).toBe('R$\u00a079,90');
     expect(elemento.querySelector('img, s, .desconto')).toBeNull();
   });
 });

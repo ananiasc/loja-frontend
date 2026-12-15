@@ -13,13 +13,13 @@ describe('AvisoEstadoComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(AvisoEstadoComponent);
-    fixture.componentRef.setInput('assunto', 'products');
+    fixture.componentRef.setInput('assunto', 'produtos');
     elemento = fixture.nativeElement;
   });
 
   it('anuncia o carregamento', async () => {
     await mostrar(EstadoCarga.CARREGANDO);
-    expect(elemento.querySelector('[role="status"]')!.textContent).toContain('Loading products');
+    expect(elemento.querySelector('[role="status"]')!.textContent).toContain('Carregando produtos');
   });
 
   it('anuncia o erro e pede para tentar de novo', async () => {
@@ -27,14 +27,14 @@ describe('AvisoEstadoComponent', () => {
     fixture.componentInstance.tentarNovamente.subscribe(tentarNovamente);
     await mostrar(EstadoCarga.ERRO);
     const alerta = elemento.querySelector('[role="alert"]')!;
-    expect(alerta.textContent).toContain("We couldn't load products.");
+    expect(alerta.textContent).toContain('Não foi possível carregar produtos.');
     alerta.querySelector('button')!.click();
     expect(tentarNovamente).toHaveBeenCalledTimes(1);
   });
 
   it('explica o estado vazio sem botão de tentar de novo', async () => {
     await mostrar(EstadoCarga.VAZIO);
-    expect(elemento.textContent).toContain('No products available right now.');
+    expect(elemento.textContent).toContain('Sem produtos no momento.');
     expect(elemento.querySelector('button')).toBeNull();
   });
 

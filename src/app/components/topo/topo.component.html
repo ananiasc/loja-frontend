@@ -2,12 +2,12 @@
   <div class="quadro">
     <div class="conteudo">
       <div class="texto">
-        <h1 id="titulo-topo" class="titulo">Find clothes that matches your style</h1>
+        <h1 id="titulo-topo" class="titulo">Roupas que combinam com você</h1>
         <p>
-          Browse through our diverse range of meticulously crafted garments, designed to bring out
-          your individuality and cater to your sense of style.
+          Explore nossa variedade de peças feitas com cuidado, pensadas para destacar sua
+          personalidade e combinar com o seu estilo.
         </p>
-        <a class="botao" appLinkVazio>Shop Now</a>
+        <a class="botao" appLinkVazio>Comprar agora</a>
         <div class="numeros">
           @if (estado() === EstadoCarga.PRONTO) {
             <ul>
@@ -20,7 +20,7 @@
             </ul>
           } @else {
             <app-aviso-estado
-              assunto="store stats"
+              assunto="números da loja"
               [estado]="estado()"
               (tentarNovamente)="tentarNovamente.emit()"
             />
@@ -32,7 +32,7 @@
       <img
         appFalhaImagem
         [ngSrc]="imagemTopo | urlImagem"
-        alt="Man and woman wearing dark denim jackets and glasses"
+        alt="Homem e mulher com jaquetas jeans escuras e óculos"
         fill
         priority
       />

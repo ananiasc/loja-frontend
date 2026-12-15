@@ -27,7 +27,7 @@ describe('páginas de erro', () => {
   it('recusa URL malformada com 400', () => {
     recusarUrlMalformada(requisicao('/%E0%A4%A'), resposta, next);
     expect(res.status).toHaveBeenCalledExactlyOnceWith(400);
-    expect(corpo()).toContain('Bad request');
+    expect(corpo()).toContain('Requisição inválida');
     expect(next).not.toHaveBeenCalled();
   });
 
@@ -40,7 +40,7 @@ describe('páginas de erro', () => {
   it('responde 404 sem repetir o endereço pedido', () => {
     paginaNaoEncontrada(requisicao('/nao-existe'), resposta, next);
     expect(res.status).toHaveBeenCalledExactlyOnceWith(404);
-    expect(corpo()).toContain('Page not found');
+    expect(corpo()).toContain('Página não encontrada');
     expect(corpo()).not.toContain('nao-existe');
   });
 
@@ -49,7 +49,7 @@ describe('páginas de erro', () => {
     paginaErro(erro, requisicao('/'), resposta, next);
     expect(res.status).toHaveBeenCalledExactlyOnceWith(500);
     expect(res.set).toHaveBeenCalledWith('Cache-Control', 'no-store');
-    expect(corpo()).toContain('Something went wrong');
+    expect(corpo()).toContain('Algo deu errado');
     expect(corpo()).not.toMatch(/segredo|\/srv|at /);
     expect(console.error).toHaveBeenCalledExactlyOnceWith(erro);
   });

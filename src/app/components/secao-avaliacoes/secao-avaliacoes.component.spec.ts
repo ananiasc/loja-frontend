@@ -54,8 +54,8 @@ describe('SecaoAvaliacoesComponent', () => {
     await responder(ITENS);
     const [primeiro, segundo] = Array.from(elemento.querySelectorAll('li'));
     expect(primeiro.textContent).toContain('“Great”');
-    expect(primeiro.querySelector('[aria-label="Verified customer"]')).not.toBeNull();
-    expect(segundo.querySelector('[aria-label="Verified customer"]')).toBeNull();
+    expect(primeiro.querySelector('[aria-label="Cliente verificado"]')).not.toBeNull();
+    expect(segundo.querySelector('[aria-label="Cliente verificado"]')).toBeNull();
   });
 
   it('as setas movem as avaliações e dão a volta nas duas pontas', async () => {
@@ -68,8 +68,12 @@ describe('SecaoAvaliacoesComponent', () => {
       clientWidth: { value: 400 },
     });
     Object.defineProperty(trilho.children[1], 'offsetLeft', { value: 400 });
-    const anterior = elemento.querySelector<HTMLButtonElement>('[aria-label="Previous reviews"]')!;
-    const proximo = elemento.querySelector<HTMLButtonElement>('[aria-label="Next reviews"]')!;
+    const anterior = elemento.querySelector<HTMLButtonElement>(
+      '[aria-label="Avaliações anteriores"]',
+    )!;
+    const proximo = elemento.querySelector<HTMLButtonElement>(
+      '[aria-label="Próximas avaliações"]',
+    )!;
 
     proximo.click();
     expect(scrollTo).toHaveBeenLastCalledWith({ left: 400 });
@@ -83,10 +87,10 @@ describe('SecaoAvaliacoesComponent', () => {
 
   it('mostra o estado vazio', async () => {
     await responder([]);
-    expect(elemento.textContent).toContain('No reviews available');
+    expect(elemento.textContent).toContain('Sem avaliações no momento');
   });
 
-  it('se recupera do erro com Try again', async () => {
+  it('se recupera do erro com Tentar novamente', async () => {
     resposta.error(new Error());
     await fixture.whenStable();
     resposta = new Subject();

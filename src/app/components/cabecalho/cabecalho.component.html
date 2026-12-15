@@ -3,7 +3,7 @@
     class="so-mobile"
     type="button"
     aria-controls="menu-principal"
-    [attr.aria-label]="menuAberto() ? 'Close menu' : 'Open menu'"
+    [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'"
     [attr.aria-expanded]="menuAberto()"
     (click)="alternarMenu()"
   >
@@ -12,20 +12,20 @@
 
   <a class="logo titulo" appLinkVazio>Shop.co</a>
 
-  <nav id="menu-principal" aria-label="Main" [class.aberto]="menuAberto()">
+  <nav id="menu-principal" aria-label="Principal" [class.aberto]="menuAberto()">
     <ul>
       <li>
-        <a appLinkVazio>Shop <app-icone nome="seta" /></a>
+        <a appLinkVazio>Loja <app-icone nome="seta" /></a>
       </li>
-      <li><a appLinkVazio>On Sale</a></li>
-      <li><a appLinkVazio>New Arrivals</a></li>
-      <li><a appLinkVazio>Brands</a></li>
+      <li><a appLinkVazio>Promoções</a></li>
+      <li><a appLinkVazio>Novidades</a></li>
+      <li><a appLinkVazio>Marcas</a></li>
     </ul>
   </nav>
 
   <div id="busca" class="busca" role="search" [class.aberto]="buscaAberta()">
     <app-icone nome="busca" />
-    <input type="search" placeholder="Search for products..." aria-label="Search for products" />
+    <input type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos" />
   </div>
 
   <div class="acoes">
@@ -33,13 +33,13 @@
       class="so-mobile"
       type="button"
       aria-controls="busca"
-      aria-label="Search"
+      aria-label="Buscar"
       [attr.aria-expanded]="buscaAberta()"
       (click)="alternarBusca()"
     >
       <app-icone nome="busca" />
     </button>
-    <a appLinkVazio aria-label="Cart"><app-icone nome="carrinho" /></a>
-    <a appLinkVazio aria-label="Account"><app-icone nome="conta" /></a>
+    <a appLinkVazio aria-label="Carrinho"><app-icone nome="carrinho" /></a>
+    <a appLinkVazio aria-label="Conta"><app-icone nome="conta" /></a>
   </div>
 </header>

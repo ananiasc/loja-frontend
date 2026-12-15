@@ -1,4 +1,4 @@
-<section aria-label="Brands">
+<section aria-label="Marcas">
   <div class="conteudo">
     @if (estado() === EstadoCarga.PRONTO) {
       <ul>
@@ -24,7 +24,7 @@
       </ul>
     } @else {
       <app-aviso-estado
-        assunto="brands"
+        assunto="marcas"
         [estado]="estado()"
         (tentarNovamente)="tentarNovamente.emit()"
       />

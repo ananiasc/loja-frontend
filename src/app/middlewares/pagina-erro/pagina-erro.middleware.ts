@@ -1,9 +1,9 @@
 import type { ErrorRequestHandler, RequestHandler, Response } from 'express';
 
 const MENSAGENS = {
-  400: 'Bad request',
-  404: 'Page not found',
-  500: 'Something went wrong',
+  400: 'Requisição inválida',
+  404: 'Página não encontrada',
+  500: 'Algo deu errado',
 } as const;
 
 const responder = (res: Response, status: keyof typeof MENSAGENS): void => {
@@ -13,8 +13,8 @@ const responder = (res: Response, status: keyof typeof MENSAGENS): void => {
     .set('Cache-Control', 'no-store')
     .type('html')
     .send(
-      `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${mensagem}</title></head>` +
-        `<body><h1>${mensagem}</h1><p><a href="/">Back to the store</a></p></body></html>`,
+      `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${mensagem}</title></head>` +
+        `<body><h1>${mensagem}</h1><p><a href="/">Voltar para a loja</a></p></body></html>`,
     );
 };
 

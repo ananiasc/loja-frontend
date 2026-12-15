@@ -9,7 +9,7 @@ describe('ReservaSecaoComponent', () => {
     const elemento: HTMLElement = fixture.nativeElement;
     expect(elemento.querySelector('h2')!.textContent).toBe('New Arrivals');
     expect(elemento.querySelector('[role="status"]')!.textContent).toContain(
-      'Loading New Arrivals',
+      'Carregando New Arrivals',
     );
   });
 });

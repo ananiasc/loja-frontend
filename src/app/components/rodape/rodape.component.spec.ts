@@ -13,10 +13,10 @@ describe('RodapeComponent', () => {
   it('agrupa os links em quatro colunas com nome', () => {
     const colunas = Array.from(elemento.querySelectorAll('nav'));
     expect(colunas.map((coluna) => coluna.getAttribute('aria-label'))).toEqual([
-      'Company',
-      'Help',
-      'FAQ',
-      'Resources',
+      'Empresa',
+      'Ajuda',
+      'Dúvidas',
+      'Conteúdo',
     ]);
     expect(colunas.map((coluna) => coluna.querySelectorAll('a').length)).toEqual([4, 4, 4, 4]);
   });

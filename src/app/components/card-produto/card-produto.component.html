@@ -18,10 +18,10 @@
   </h3>
   <app-estrelas [nota]="item.nota" [mostrarValor]="true" />
   <p class="precos">
-    <span>{{ item.preco | currency: 'USD' : 'symbol' : formato(item.preco) }}</span>
+    <span>{{ item.preco | currency: moeda : 'symbol' : formato(item.preco) }}</span>
     @if (item.precoOriginal; as original) {
-      <span class="so-leitor">Original price:</span>
-      <s>{{ original | currency: 'USD' : 'symbol' : formato(original) }}</s>
+      <span class="so-leitor">Preço original:</span>
+      <s>{{ original | currency: moeda : 'symbol' : formato(original) }}</s>
     }
     @if (item.percentualDesconto; as desconto) {
       <span class="desconto">-{{ desconto }}%</span>

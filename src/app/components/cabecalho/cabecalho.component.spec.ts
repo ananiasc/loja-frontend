@@ -30,7 +30,7 @@ describe('CabecalhoComponent', () => {
   it('abre o menu e fecha com Escape', async () => {
     await clicar(botaoMenu);
     expect(botaoMenu.getAttribute('aria-expanded')).toBe('true');
-    expect(botaoMenu.getAttribute('aria-label')).toBe('Close menu');
+    expect(botaoMenu.getAttribute('aria-label')).toBe('Fechar menu');
     expect(menu.classList).toContain('aberto');
 
     await apertarEscape(botaoMenu);

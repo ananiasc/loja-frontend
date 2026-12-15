@@ -6,9 +6,9 @@ describe('BarraAvisoComponent', () => {
     const fixture = TestBed.createComponent(BarraAvisoComponent);
     const elemento: HTMLElement = fixture.nativeElement;
     await fixture.whenStable();
-    expect(elemento.querySelector('aside')!.textContent).toContain('20% off');
+    expect(elemento.querySelector('aside')!.textContent).toContain('20% de desconto');
 
-    elemento.querySelector<HTMLButtonElement>('[aria-label="Close announcement"]')!.click();
+    elemento.querySelector<HTMLButtonElement>('[aria-label="Fechar aviso"]')!.click();
     await fixture.whenStable();
     expect(elemento.querySelector('aside')).toBeNull();
   });

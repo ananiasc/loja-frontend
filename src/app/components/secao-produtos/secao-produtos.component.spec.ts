@@ -55,21 +55,21 @@ describe('SecaoProdutosComponent', () => {
     expect(elemento.querySelector('[role="status"]')).not.toBeNull();
   });
 
-  it('lista os produtos na ordem, com o link View All identificado', async () => {
+  it('lista os produtos na ordem, com o link Ver tudo identificado', async () => {
     await responder(ITENS);
     const cards = Array.from(elemento.querySelectorAll('app-card-produto h3'));
     expect(cards.map((card) => card.textContent!.trim())).toEqual(['Produto 1', 'Produto 2']);
     expect(elemento.querySelector('.botao')!.getAttribute('aria-label')).toBe(
-      'View all New Arrivals',
+      'Ver tudo em New Arrivals',
     );
   });
 
   it('mostra o estado vazio', async () => {
     await responder([]);
-    expect(elemento.textContent).toContain('No products available');
+    expect(elemento.textContent).toContain('Sem produtos no momento');
   });
 
-  it('se recupera do erro com Try again', async () => {
+  it('se recupera do erro com Tentar novamente', async () => {
     resposta.error(new Error());
     await fixture.whenStable();
     resposta = new Subject();

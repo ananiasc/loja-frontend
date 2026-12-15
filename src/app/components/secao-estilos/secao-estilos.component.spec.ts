@@ -71,10 +71,10 @@ describe('SecaoEstilosComponent', () => {
 
   it('mostra o estado vazio', async () => {
     await responder([]);
-    expect(elemento.textContent).toContain('No styles available');
+    expect(elemento.textContent).toContain('Sem estilos no momento');
   });
 
-  it('se recupera do erro com Try again', async () => {
+  it('se recupera do erro com Tentar novamente', async () => {
     resposta.error(new Error());
     await fixture.whenStable();
     resposta = new Subject();
