@@ -1,0 +1,155 @@
+footer {
+  padding-block: 32px 77px;
+  background: var(--cor-painel);
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+}
+
+.principal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgb(0 0 0 / 10%);
+}
+
+.marca {
+  grid-column: 1 / -1;
+
+  p {
+    max-width: 360px;
+    margin-top: 12px;
+    line-height: 20px;
+  }
+}
+
+.logo {
+  color: var(--cor-texto);
+  font-size: 29px;
+  line-height: 24px;
+}
+
+.redes {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgb(0 0 0 / 20%);
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  .facebook {
+    border-color: #000;
+    background: #000;
+  }
+}
+
+h2 {
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+nav ul {
+  display: grid;
+  gap: 13px;
+  margin-top: 16px;
+  line-height: 19px;
+}
+
+.final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.pagamentos {
+  display: flex;
+  gap: 10px;
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 26px;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 5%);
+  }
+
+  .mastercard {
+    width: 24px;
+  }
+
+  .paypal {
+    width: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  footer {
+    padding-block: 50px 82px;
+  }
+
+  .principal {
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    padding-bottom: 50px;
+  }
+
+  .marca {
+    flex: 0 0 248px;
+
+    p {
+      margin-top: 25px;
+      line-height: 22px;
+    }
+  }
+
+  .logo {
+    font-size: 33px;
+  }
+
+  .redes {
+    margin-top: 35px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  nav ul {
+    gap: 19px;
+    margin-top: 26px;
+    font-size: 16px;
+  }
+
+  .final {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-top: 20px;
+  }
+
+  .pagamentos {
+    gap: 12px;
+
+    li {
+      width: 47px;
+      height: 30px;
+    }
+  }
+}

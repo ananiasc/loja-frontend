@@ -1,0 +1,45 @@
+<header class="conteudo">
+  <button
+    class="so-mobile"
+    type="button"
+    aria-controls="menu-principal"
+    [attr.aria-label]="menuAberto() ? 'Fechar menu' : 'Abrir menu'"
+    [attr.aria-expanded]="menuAberto()"
+    (click)="alternarMenu()"
+  >
+    <app-icone [nome]="menuAberto() ? 'fechar' : 'menu'" />
+  </button>
+
+  <a class="logo titulo" appLinkVazio>Loja</a>
+
+  <nav id="menu-principal" aria-label="Principal" [class.aberto]="menuAberto()">
+    <ul>
+      <li>
+        <a appLinkVazio>Loja <app-icone nome="seta" /></a>
+      </li>
+      <li><a appLinkVazio>Promoções</a></li>
+      <li><a appLinkVazio>Novidades</a></li>
+      <li><a appLinkVazio>Marcas</a></li>
+    </ul>
+  </nav>
+
+  <div id="busca" class="busca" role="search" [class.aberto]="buscaAberta()">
+    <app-icone nome="busca" />
+    <input type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos" />
+  </div>
+
+  <div class="acoes">
+    <button
+      class="so-mobile"
+      type="button"
+      aria-controls="busca"
+      aria-label="Buscar"
+      [attr.aria-expanded]="buscaAberta()"
+      (click)="alternarBusca()"
+    >
+      <app-icone nome="busca" />
+    </button>
+    <a appLinkVazio aria-label="Carrinho"><app-icone nome="carrinho" /></a>
+    <a appLinkVazio aria-label="Conta"><app-icone nome="conta" /></a>
+  </div>
+</header>

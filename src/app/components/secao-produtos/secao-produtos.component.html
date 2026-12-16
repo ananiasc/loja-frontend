@@ -1,0 +1,11 @@
+<h2 class="titulo titulo-secao">{{ secao().titulo }}</h2>
+@if (estado() === EstadoCarga.PRONTO) {
+  <ul>
+    @for (produto of produtos(); track produto.id) {
+      <li><app-card-produto [produto]="produto" /></li>
+    }
+  </ul>
+  <a class="botao" appLinkVazio [attr.aria-label]="'Ver tudo em ' + secao().titulo">Ver tudo</a>
+} @else {
+  <app-aviso-estado assunto="produtos" [estado]="estado()" (tentarNovamente)="carregarProdutos()" />
+}

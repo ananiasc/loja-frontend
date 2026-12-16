@@ -6,27 +6,23 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { cabecalhosSeguranca } from './app/middlewares/cabecalhos-seguranca/cabecalhos-seguranca.middleware';
+import {
+  paginaErro,
+  paginaNaoEncontrada,
+  recusarUrlMalformada,
+} from './app/middlewares/pagina-erro/pagina-erro.middleware';
+import { ContextoRequisicao } from './app/providers/nonce-csp/nonce-csp.provider';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+app.disable('x-powered-by');
+app.use(cabecalhosSeguranca);
+app.use(recusarUrlMalformada);
 
-/**
- * Serve static files from /browser
- */
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
@@ -35,22 +31,21 @@ app.use(
   }),
 );
 
-/**
- * Handle all other requests by rendering the Angular application.
- */
-app.use((req, res, next) => {
-  angularApp
-    .handle(req)
-    .then((response) =>
-      response ? writeResponseToNodeResponse(response, res) : next(),
-    )
-    .catch(next);
+app.use(async (req, res, next) => {
+  const contexto: ContextoRequisicao = { nonce: res.locals['nonce'] };
+  const resposta = await angularApp.handle(req, contexto);
+  if (!resposta) {
+    next();
+    return;
+  }
+  const completa = resposta.body ? new Response(await resposta.arrayBuffer(), resposta) : resposta;
+  res.set('Cache-Control', 'private, no-cache');
+  await writeResponseToNodeResponse(completa, res);
 });
 
-/**
- * Start the server if this module is the main entry point, or it is ran via PM2.
- * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
- */
+app.use(paginaNaoEncontrada);
+app.use(paginaErro);
+
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
   const port = process.env['PORT'] || 4000;
   app.listen(port, (error) => {
@@ -62,7 +57,4 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
   });
 }
 
-/**
- * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
- */
 export const reqHandler = createNodeRequestHandler(app);

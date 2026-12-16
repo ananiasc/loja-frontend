@@ -1,0 +1,5 @@
+export enum TipoSecao {
+  PRODUTOS = 'PRODUTOS',
+  ESTILOS = 'ESTILOS',
+  AVALIACOES = 'AVALIACOES',
+}

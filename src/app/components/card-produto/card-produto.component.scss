@@ -1,0 +1,109 @@
+:host {
+  display: block;
+}
+
+article {
+  position: relative;
+}
+
+.foto {
+  aspect-ratio: 295 / 298;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--cor-produto);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+h3 {
+  margin-top: 10px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  content: '';
+}
+
+a:focus-visible {
+  outline: none;
+
+  &::after {
+    outline: 2px solid #2563eb;
+    outline-offset: -2px;
+  }
+}
+
+app-estrelas {
+  --tamanho: 15.5px;
+  --intervalo: 4.4px;
+  gap: 11px;
+  height: 16px;
+  margin-top: 4px;
+}
+
+.precos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+  margin-top: 4px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 27px;
+}
+
+s {
+  color: rgb(0 0 0 / 40%);
+}
+
+.desconto {
+  padding: 3px 8px;
+  border-radius: 62px;
+  background: var(--cor-desconto-fundo);
+  color: var(--cor-desconto);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+@media (min-width: 1024px) {
+  h3 {
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 27px;
+  }
+
+  app-estrelas {
+    --tamanho: 18.5px;
+    --intervalo: 5.3px;
+    gap: 13px;
+    height: 19px;
+    margin-top: 8px;
+  }
+
+  .precos {
+    gap: 4px 10px;
+    margin-top: 8px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .desconto {
+    padding: 6px 13px;
+    font-size: 12px;
+    line-height: 16px;
+  }
+}

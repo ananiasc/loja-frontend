@@ -1,0 +1,8 @@
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 32px;
+  width: min(var(--largura-conteudo), 100% - 2 * var(--margem));
+  margin-inline: auto;
+}

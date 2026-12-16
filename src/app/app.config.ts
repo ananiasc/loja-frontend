@@ -1,11 +1,16 @@
+import { provideHttpClient, withFetch } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideClientHydration, withHttpTransferCacheOptions } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
+import { provideLocalePtBr } from './providers/locale/locale.provider';
 import { routes } from './app.routes';
-import { provideClientHydration } from '@angular/platform-browser';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes), provideClientHydration()
-  ]
+    provideLocalePtBr(),
+    provideRouter(routes),
+    provideHttpClient(withFetch()),
+    provideClientHydration(withHttpTransferCacheOptions({ includeNonCacheableRequests: true })),
+  ],
 };

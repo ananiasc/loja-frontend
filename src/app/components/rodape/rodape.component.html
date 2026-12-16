@@ -1,0 +1,57 @@
+<footer>
+  <div class="conteudo">
+    <div class="principal">
+      <div class="marca">
+        <a class="logo titulo" appLinkVazio>Loja</a>
+        <p>
+          Roupas que combinam com seu estilo e que você tem orgulho de vestir. Para mulheres e
+          homens.
+        </p>
+        <ul class="redes">
+          @for (rede of redes; track rede.nome) {
+            <li>
+              <a appLinkVazio [class]="rede.icone" [attr.aria-label]="rede.nome">
+                <img
+                  [src]="'/icons/' + rede.icone + '.svg'"
+                  alt=""
+                  width="14"
+                  height="14"
+                  loading="lazy"
+                />
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+      @for (coluna of colunas; track coluna.titulo) {
+        <nav [attr.aria-label]="coluna.titulo">
+          <h2>{{ coluna.titulo }}</h2>
+          <ul>
+            @for (link of coluna.links; track link) {
+              <li>
+                <a appLinkVazio>{{ link }}</a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
+    <div class="final">
+      <p>Loja © 2026, Todos os direitos reservados</p>
+      <ul class="pagamentos" aria-label="Formas de pagamento">
+        @for (pagamento of pagamentos; track pagamento.nome) {
+          <li>
+            <img
+              [src]="'/icons/' + pagamento.icone + '.svg'"
+              [alt]="pagamento.nome"
+              [class]="pagamento.icone"
+              width="30"
+              height="30"
+              loading="lazy"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
