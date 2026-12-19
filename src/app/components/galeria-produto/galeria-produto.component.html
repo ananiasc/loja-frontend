@@ -1,0 +1,40 @@
+<div class="foto principal">
+  @if (principal(); as imagem) {
+    @for (arquivo of [imagem]; track arquivo) {
+      <img
+        appFalhaImagem
+        [src]="arquivo | urlImagem"
+        [alt]="nome() + ', foto ' + (escolhida() + 1) + ' de ' + imagens().length"
+        width="444"
+        height="530"
+        fetchpriority="high"
+      />
+    }
+  }
+</div>
+@if (imagens().length > 1) {
+  <ul aria-label="Fotos do produto">
+    @for (imagem of imagens(); track $index) {
+      <li>
+        <button
+          type="button"
+          class="foto"
+          [class.escolhida]="$index === escolhida()"
+          [attr.aria-pressed]="$index === escolhida()"
+          [attr.aria-label]="'Ver foto ' + ($index + 1) + ' de ' + imagens().length"
+          (click)="escolhida.set($index)"
+        >
+          <img
+            appFalhaImagem
+            [src]="imagem | urlImagem"
+            alt=""
+            width="152"
+            height="167"
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+      </li>
+    }
+  </ul>
+}

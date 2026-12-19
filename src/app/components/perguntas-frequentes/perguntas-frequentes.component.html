@@ -1,0 +1,22 @@
+<h2 class="so-leitor">Perguntas frequentes</h2>
+@if (estado() === EstadoCarga.PRONTO) {
+  <ul>
+    @for (item of perguntas(); track item.id) {
+      <li>
+        <details>
+          <summary>
+            <span>{{ item.pergunta }}</span>
+            <app-icone nome="seta" />
+          </summary>
+          <p>{{ item.resposta }}</p>
+        </details>
+      </li>
+    }
+  </ul>
+} @else {
+  <app-aviso-estado
+    assunto="perguntas frequentes"
+    [estado]="estado()"
+    (tentarNovamente)="carregarPerguntas()"
+  />
+}

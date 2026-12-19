@@ -1,0 +1,42 @@
+<div class="abas" role="tablist" aria-label="Sobre o produto">
+  @for (aba of abas; track aba.id; let indice = $index) {
+    <button
+      #aba
+      type="button"
+      role="tab"
+      [id]="'aba-' + aba.id"
+      [attr.aria-controls]="'painel-' + aba.id"
+      [attr.aria-selected]="aberta() === aba.id"
+      [tabIndex]="aberta() === aba.id ? 0 : -1"
+      (click)="aberta.set(aba.id)"
+      (keydown)="moverPeloTeclado($event, indice)"
+    >
+      {{ aba.rotulo }}
+    </button>
+  }
+</div>
+<div
+  class="painel"
+  role="tabpanel"
+  [id]="'painel-' + aberta()"
+  [attr.aria-labelledby]="'aba-' + aberta()"
+>
+  @switch (aberta()) {
+    @case (AbaProduto.DETALHES) {
+      <div class="detalhes">
+        @if (produto().descricao; as descricao) {
+          <p>{{ descricao }}</p>
+        }
+        @if (produto().detalhes; as detalhes) {
+          <p>{{ detalhes }}</p>
+        }
+      </div>
+    }
+    @case (AbaProduto.AVALIACOES) {
+      <app-avaliacoes-produto [slug]="produto().slug" />
+    }
+    @case (AbaProduto.PERGUNTAS) {
+      <app-perguntas-frequentes />
+    }
+  }
+</div>

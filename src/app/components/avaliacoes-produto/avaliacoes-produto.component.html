@@ -1,0 +1,67 @@
+<div class="cabeca">
+  <h2>
+    Todas as avaliações
+    @if (estado() === EstadoCarga.PRONTO) {
+      <span>({{ total() }})</span>
+    }
+  </h2>
+  @if (estado() === EstadoCarga.PRONTO) {
+    <label class="ordem">
+      <span class="so-leitor">Ordenar avaliações</span>
+      <select #seletor (change)="ordenar(seletor.value)">
+        @for (opcao of ordens; track opcao.valor) {
+          <option [value]="opcao.valor" [selected]="opcao.valor === ordem()">
+            {{ opcao.rotulo }}
+          </option>
+        }
+      </select>
+    </label>
+  }
+</div>
+@switch (estado()) {
+  @case (EstadoCarga.PRONTO) {
+    <ul>
+      @for (avaliacao of avaliacoes(); track avaliacao.id) {
+        <li>
+          <app-estrelas [nota]="avaliacao.nota" />
+          <h3>
+            {{ avaliacao.autor }}
+            @if (avaliacao.verificado) {
+              <svg viewBox="0 0 24 24" role="img" aria-label="Cliente verificado">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M7.8 12.4l2.8 2.7 5.6-5.8" />
+              </svg>
+            }
+          </h3>
+          <p>“{{ avaliacao.texto }}”</p>
+          <p class="data">Publicada em {{ avaliacao.data | date: 'longDate' }}</p>
+        </li>
+      }
+    </ul>
+    @if (erroMais()) {
+      <p class="erro-mais" role="alert">Não foi possível carregar mais avaliações.</p>
+    }
+    @if (temMais()) {
+      <button
+        type="button"
+        class="botao mais"
+        [attr.aria-busy]="carregandoMais()"
+        [disabled]="carregandoMais()"
+        (click)="carregarMais()"
+      >
+        {{ carregandoMais() ? 'Carregando...' : 'Carregar mais avaliações' }}
+      </button>
+    }
+  }
+  @case (EstadoCarga.VAZIO) {
+    <p class="vazio">Este produto ainda não tem avaliações.</p>
+  }
+  @default {
+    <app-aviso-estado
+      class="aviso"
+      assunto="as avaliações"
+      [estado]="estado()"
+      (tentarNovamente)="carregarAvaliacoes()"
+    />
+  }
+}

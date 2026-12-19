@@ -9,9 +9,17 @@ export const routes: Routes = [
       {
         path: '',
         pathMatch: 'full',
+        title: 'Loja',
         loadComponent: () =>
           import('./components/homepage/homepage.component').then(
             (modulo) => modulo.HomepageComponent,
+          ),
+      },
+      {
+        path: 'produto/:slug',
+        loadComponent: () =>
+          import('./components/pagina-produto/pagina-produto.component').then(
+            (modulo) => modulo.PaginaProdutoComponent,
           ),
       },
     ],

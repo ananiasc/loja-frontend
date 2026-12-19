@@ -1,0 +1,76 @@
+@let item = produto();
+@let atual = oferta();
+<h1 class="titulo">{{ item.nome }}</h1>
+<app-estrelas [nota]="item.nota" [mostrarValor]="true" />
+<p class="precos">
+  <span>{{ atual.preco | preco }}</span>
+  @if (atual.precoOriginal; as original) {
+    <span class="so-leitor">Preço original:</span>
+    <s>{{ original | preco }}</s>
+  }
+  @if (atual.percentualDesconto; as desconto) {
+    <span class="desconto">-{{ desconto }}%</span>
+  }
+</p>
+@if (item.descricao) {
+  <p class="descricao">{{ item.descricao }}</p>
+}
+
+@if (cores().length) {
+  <fieldset class="cores">
+    <legend>Escolha a cor</legend>
+    <div class="opcoes">
+      @for (cor of cores(); track cor.nome) {
+        <button
+          type="button"
+          [style.background-color]="cor.hex"
+          [attr.aria-label]="cor.nome"
+          [attr.aria-pressed]="cor.nome === variacao()?.cor"
+          [title]="cor.nome"
+          (click)="escolherCor(cor.nome)"
+        >
+          @if (cor.nome === variacao()?.cor) {
+            <app-icone nome="marcado" />
+          }
+        </button>
+      }
+    </div>
+  </fieldset>
+  <fieldset class="tamanhos">
+    <legend>Escolha o tamanho</legend>
+    <div class="opcoes">
+      @for (opcao of tamanhos(); track opcao.id) {
+        <button
+          type="button"
+          [class.escolhido]="opcao.id === variacao()?.id"
+          [attr.aria-pressed]="opcao.id === variacao()?.id"
+          [disabled]="!opcao.disponivel"
+          [attr.aria-label]="opcao.disponivel ? null : opcao.tamanho + ', sem estoque'"
+          (click)="escolherTamanho(opcao)"
+        >
+          {{ opcao.tamanho }}
+        </button>
+      }
+    </div>
+  </fieldset>
+}
+
+<div class="compra">
+  <div class="quantidade" role="group" aria-label="Quantidade">
+    <button
+      type="button"
+      aria-label="Diminuir quantidade"
+      [disabled]="quantidade() === 1"
+      (click)="alterarQuantidade(-1)"
+    >
+      <app-icone nome="menos" />
+    </button>
+    <output aria-live="polite">{{ quantidade() }}</output>
+    <button type="button" aria-label="Aumentar quantidade" (click)="alterarQuantidade(1)">
+      <app-icone nome="mais" />
+    </button>
+  </div>
+  <button type="button" class="botao adicionar" disabled>
+    {{ atual.disponivel ? 'Adicionar ao carrinho' : 'Indisponível' }}
+  </button>
+</div>

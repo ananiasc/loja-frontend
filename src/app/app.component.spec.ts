@@ -24,6 +24,12 @@ describe('AppComponent', () => {
     expect(layout.querySelector('main app-homepage h1')).not.toBeNull();
   });
 
+  it('abre a página do produto pelo slug, dentro do layout', async () => {
+    const harness = await RouterTestingHarness.create('/produto/camiseta');
+    const layout = harness.fixture.nativeElement.querySelector('app-layout') as HTMLElement;
+    expect(layout.querySelector('main app-pagina-produto')).not.toBeNull();
+  });
+
   it('não aceita endereço desconhecido', async () => {
     const harness = await RouterTestingHarness.create();
     await expect(harness.navigateByUrl('/unknown')).rejects.toThrow();

@@ -12,6 +12,10 @@ const TRACOS = {
   email: 'M3 5h18v14H3zM3 5.5l9 8 9-8M3.5 18.5l6.5-6.5M20.5 18.5L14 12',
   anterior: 'M21 12H3.5M10.5 4.8L3.3 12l7.2 7.2',
   proximo: 'M3 12h17.5M13.5 4.8l7.2 7.2-7.2 7.2',
+  avancar: 'M9.5 6l6 6-6 6',
+  menos: 'M4.5 12h15',
+  mais: 'M12 4.5v15M4.5 12h15',
+  marcado: 'M5.5 12.5l4.2 4.2 8.8-9.4',
 } as const;
 
 export type NomeIcone = keyof typeof TRACOS;

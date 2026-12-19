@@ -26,6 +26,7 @@ const INSTITUCIONAL = {
 
 const produto = (id: number): ProdutoDto => ({
   id,
+  slug: `produto-${id}`,
   nome: `Produto ${id}`,
   descricao: null,
   preco: 120,

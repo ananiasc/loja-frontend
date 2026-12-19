@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  padding-bottom: 50px;
+}
+
+.trilha {
+  padding-top: 20px;
+  border-top: 1px solid rgb(0 0 0 / 10%);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--cor-texto-suave);
+    font-size: 14px;
+    line-height: 19px;
+
+    &:last-child {
+      color: var(--cor-texto);
+    }
+  }
+
+  app-icone {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+app-abas-produto {
+  margin-top: 50px;
+}
+
+app-produtos-relacionados,
+.reserva {
+  margin-top: 50px;
+}
+
+.reserva {
+  min-height: 420px;
+}
+
+.aviso {
+  display: flex;
+  min-height: 60vh;
+  padding-block: 24px;
+}
+
+.nao-encontrado {
+  padding-block: 80px;
+  text-align: center;
+
+  h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  p {
+    margin-top: 16px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 1024px) {
+  :host {
+    padding-bottom: 80px;
+  }
+
+  .trilha {
+    padding-top: 24px;
+
+    li {
+      gap: 12px;
+      font-size: 16px;
+      line-height: 22px;
+    }
+
+    ol {
+      gap: 12px;
+    }
+
+    app-icone {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .principal {
+    display: grid;
+    grid-template-columns: minmax(0, 610px) minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 36px;
+  }
+
+  app-abas-produto {
+    margin-top: 80px;
+  }
+
+  app-produtos-relacionados,
+  .reserva {
+    margin-top: 64px;
+  }
+
+  .reserva {
+    min-height: 560px;
+  }
+}

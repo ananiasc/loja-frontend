@@ -14,6 +14,7 @@ const SECAO: SecaoDto = {
 
 const ITENS: ProdutoDto[] = [1, 2].map((id) => ({
   id,
+  slug: `produto-${id}`,
   nome: `Produto ${id}`,
   descricao: null,
   preco: 120,

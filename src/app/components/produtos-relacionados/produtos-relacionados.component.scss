@@ -1,0 +1,51 @@
+:host {
+  display: block;
+}
+
+:host(.vazia) {
+  display: none;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: min(var(--largura-conteudo), 100% - 2 * var(--margem));
+  margin-inline: auto;
+}
+
+ul {
+  display: flex;
+  gap: 16px;
+  margin-inline: calc(-1 * var(--margem));
+  padding-inline: var(--margem);
+  overflow-x: auto;
+  scroll-padding-inline: var(--margem);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+li {
+  flex: 0 0 clamp(198px, 30vw, 295px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.aviso {
+  min-height: 300px;
+}
+
+@media (min-width: 1024px) {
+  section {
+    gap: 55px;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+}
