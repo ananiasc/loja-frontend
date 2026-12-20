@@ -1,10 +1,11 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LinkVazioDirective } from '../../directives/link-vazio/link-vazio.directive';
 import { IconeComponent } from '../icone/icone.component';
 
 @Component({
   selector: 'app-cabecalho',
-  imports: [IconeComponent, LinkVazioDirective],
+  imports: [IconeComponent, LinkVazioDirective, RouterLink],
   templateUrl: './cabecalho.component.html',
   styleUrl: './cabecalho.component.scss',
   host: { '(keydown.escape)': 'fecharTudo()' },

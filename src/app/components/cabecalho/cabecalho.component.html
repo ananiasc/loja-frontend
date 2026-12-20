@@ -10,7 +10,7 @@
     <app-icone [nome]="menuAberto() ? 'fechar' : 'menu'" />
   </button>
 
-  <a class="logo titulo" appLinkVazio>Loja</a>
+  <a class="logo titulo" routerLink="/" aria-label="Loja, início" (click)="fecharTudo()">Loja</a>
 
   <nav id="menu-principal" aria-label="Principal" [class.aberto]="menuAberto()">
     <ul>
