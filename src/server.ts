@@ -34,7 +34,7 @@ app.use(
 app.use(async (req, res, next) => {
   const contexto: ContextoRequisicao = { nonce: res.locals['nonce'] };
   const resposta = await angularApp.handle(req, contexto);
-  if (!resposta || resposta.status === 404) {
+  if (!resposta) {
     next();
     return;
   }

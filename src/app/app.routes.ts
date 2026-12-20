@@ -22,6 +22,13 @@ export const routes: Routes = [
             (modulo) => modulo.PaginaProdutoComponent,
           ),
       },
+      {
+        path: '**',
+        loadComponent: () =>
+          import('./components/nao-encontrado/nao-encontrado.component').then(
+            (modulo) => modulo.NaoEncontradoComponent,
+          ),
+      },
     ],
   },
 ];

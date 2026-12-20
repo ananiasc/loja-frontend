@@ -30,8 +30,12 @@ describe('AppComponent', () => {
     expect(layout.querySelector('main app-pagina-produto')).not.toBeNull();
   });
 
-  it('não aceita endereço desconhecido', async () => {
+  it('endereço desconhecido mostra a página não encontrada dentro do layout', async () => {
     const harness = await RouterTestingHarness.create();
-    await expect(harness.navigateByUrl('/unknown')).rejects.toThrow();
+    await harness.navigateByUrl('/unknown');
+    const layout: HTMLElement = harness.fixture.nativeElement;
+    expect(layout.querySelector('main app-nao-encontrado h1')!.textContent!.trim()).toBe(
+      'Página não encontrada',
+    );
   });
 });

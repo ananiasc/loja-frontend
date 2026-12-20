@@ -1,9 +1,6 @@
 @let item = produto();
 @if (naoEncontrado()) {
-  <div class="nao-encontrado conteudo">
-    <h1>{{ NAO_ENCONTRADO }}</h1>
-    <p><a routerLink="/">Voltar para a loja</a></p>
-  </div>
+  <app-nao-encontrado />
 } @else if (item) {
   <div class="conteudo">
     <nav class="trilha" aria-label="Trilha">

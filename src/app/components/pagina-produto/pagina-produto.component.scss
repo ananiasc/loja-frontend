@@ -61,24 +61,6 @@ app-produtos-relacionados,
   padding-block: 24px;
 }
 
-.nao-encontrado {
-  padding-block: 80px;
-  text-align: center;
-
-  h1 {
-    font-size: 32px;
-    line-height: 40px;
-  }
-
-  p {
-    margin-top: 16px;
-  }
-
-  a {
-    text-decoration: underline;
-  }
-}
-
 @media (min-width: 1024px) {
   :host {
     padding-bottom: 80px;

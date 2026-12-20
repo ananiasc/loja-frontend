@@ -3,9 +3,7 @@ import {
   Component,
   DestroyRef,
   OnInit,
-  RESPONSE_INIT,
   computed,
-  inject,
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -23,10 +21,9 @@ import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
 import { CompraProdutoComponent } from '../compra-produto/compra-produto.component';
 import { GaleriaProdutoComponent } from '../galeria-produto/galeria-produto.component';
 import { IconeComponent } from '../icone/icone.component';
+import { NaoEncontradoComponent } from '../nao-encontrado/nao-encontrado.component';
 import { ProdutosRelacionadosComponent } from '../produtos-relacionados/produtos-relacionados.component';
 import { ReservaSecaoComponent } from '../reserva-secao/reserva-secao.component';
-
-export const NAO_ENCONTRADO = 'Página não encontrada';
 
 @Component({
   selector: 'app-pagina-produto',
@@ -36,6 +33,7 @@ export const NAO_ENCONTRADO = 'Página não encontrada';
     CompraProdutoComponent,
     GaleriaProdutoComponent,
     IconeComponent,
+    NaoEncontradoComponent,
     LinkVazioDirective,
     ProdutosRelacionadosComponent,
     ReservaSecaoComponent,
@@ -50,11 +48,9 @@ export class PaginaProdutoComponent implements OnInit {
   protected readonly estado = signal(EstadoCarga.CARREGANDO);
   protected readonly naoEncontrado = signal(false);
   protected readonly EstadoCarga = EstadoCarga;
-  protected readonly NAO_ENCONTRADO = NAO_ENCONTRADO;
 
   protected readonly oferta = computed<OfertaDto | null>(() => this.variacao() ?? this.produto());
 
-  private readonly resposta = inject(RESPONSE_INIT, { optional: true });
   private slug = '';
   private carga?: Subscription;
 
@@ -91,10 +87,6 @@ export class PaginaProdutoComponent implements OnInit {
         error: (erro: unknown) => {
           if (erro instanceof HttpErrorResponse && erro.status === 404) {
             this.naoEncontrado.set(true);
-            this.titulo.setTitle(NAO_ENCONTRADO);
-            if (this.resposta) {
-              this.resposta.status = 404;
-            }
           }
           this.estado.set(EstadoCarga.ERRO);
         },
