@@ -1,0 +1,14 @@
+<ul>
+  @for (opcao of opcoes(); track opcao.slug) {
+    <li>
+      <button
+        type="button"
+        [attr.aria-pressed]="opcao.slug === escolhida()"
+        (click)="escolher.emit(opcao.slug)"
+      >
+        {{ opcao.nome }}
+        <app-icone [nome]="opcao.slug === escolhida() ? 'marcado' : 'avancar'" />
+      </button>
+    </li>
+  }
+</ul>

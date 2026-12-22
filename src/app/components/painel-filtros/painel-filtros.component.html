@@ -1,0 +1,118 @@
+@if (opcoes().categorias.length) {
+  <div class="grupo" role="group" aria-label="Categorias">
+    <app-lista-opcoes
+      [opcoes]="opcoes().categorias"
+      [escolhida]="rascunho().categoria"
+      (escolher)="escolher('categoria', $event)"
+    />
+  </div>
+}
+
+@if (faixa(); as preco) {
+  <details class="grupo" open>
+    <summary>Preço <app-icone nome="seta" /></summary>
+    <div
+      class="faixa"
+      [class.minimo-na-frente]="preco.inicio > 0.5"
+      [style.--inicio]="preco.inicio"
+      [style.--fim]="preco.fim"
+    >
+      <input
+        #minimo
+        class="minimo"
+        type="range"
+        step="1"
+        aria-label="Preço mínimo"
+        [min]="preco.minimo"
+        [max]="preco.maximo"
+        [value]="preco.de"
+        [attr.aria-valuetext]="preco.de | preco"
+        (input)="mudarMinimo(minimo)"
+      />
+      <input
+        #maximo
+        class="maximo"
+        type="range"
+        step="1"
+        aria-label="Preço máximo"
+        [min]="preco.minimo"
+        [max]="preco.maximo"
+        [value]="preco.ate"
+        [attr.aria-valuetext]="preco.ate | preco"
+        (input)="mudarMaximo(maximo)"
+      />
+      <p class="valores" aria-hidden="true">
+        <span>{{ preco.de | preco }}</span>
+        <span>{{ preco.ate | preco }}</span>
+      </p>
+    </div>
+  </details>
+}
+
+@if (opcoes().cores.length) {
+  <details class="grupo" open>
+    <summary>Cores <app-icone nome="seta" /></summary>
+    <div class="cores">
+      @for (cor of opcoes().cores; track cor.nome) {
+        <button
+          type="button"
+          [class.clara]="clara(cor.hex)"
+          [style.background-color]="cor.hex"
+          [title]="cor.nome"
+          [attr.aria-label]="cor.nome"
+          [attr.aria-pressed]="marcado('cor', cor.nome)"
+          [disabled]="bloqueado('cor', cor.nome)"
+          (click)="alternar('cor', cor.nome)"
+        >
+          @if (marcado('cor', cor.nome)) {
+            <app-icone nome="marcado" />
+          }
+        </button>
+      }
+    </div>
+  </details>
+}
+
+@if (opcoes().tamanhos.length) {
+  <details class="grupo" open>
+    <summary>Tamanho <app-icone nome="seta" /></summary>
+    <div class="tamanhos">
+      @for (tamanho of opcoes().tamanhos; track tamanho) {
+        <button
+          type="button"
+          [attr.aria-pressed]="marcado('tamanho', tamanho)"
+          [disabled]="bloqueado('tamanho', tamanho)"
+          (click)="alternar('tamanho', tamanho)"
+        >
+          {{ tamanho }}
+        </button>
+      }
+    </div>
+  </details>
+}
+
+@if (opcoes().estilos.length) {
+  <details class="grupo" open>
+    <summary>Estilo <app-icone nome="seta" /></summary>
+    <app-lista-opcoes
+      [opcoes]="opcoes().estilos"
+      [escolhida]="rascunho().estilo"
+      (escolher)="escolher('estilo', $event)"
+    />
+  </details>
+}
+
+@if (opcoes().marcas.length) {
+  <details class="grupo" open>
+    <summary>Marca <app-icone nome="seta" /></summary>
+    <app-lista-opcoes
+      [opcoes]="opcoes().marcas"
+      [escolhida]="rascunho().marca"
+      (escolher)="escolher('marca', $event)"
+    />
+  </details>
+}
+
+<button type="button" class="botao aplicar" (click)="aplicar.emit(rascunho())">
+  Aplicar filtro
+</button>

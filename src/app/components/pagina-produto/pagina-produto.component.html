@@ -3,15 +3,7 @@
   <app-nao-encontrado />
 } @else if (item) {
   <div class="conteudo">
-    <nav class="trilha" aria-label="Trilha">
-      <ol>
-        <li><a routerLink="/">Início</a><app-icone nome="avancar" /></li>
-        <li><a appLinkVazio>Loja</a><app-icone nome="avancar" /></li>
-        <li>
-          <a appLinkVazio>{{ item.categoria.nome }}</a>
-        </li>
-      </ol>
-    </nav>
+    <app-trilha [itens]="trilha()" />
     <div class="principal">
       <app-galeria-produto [imagens]="oferta()?.imagens ?? []" [nome]="item.nome" />
       <app-compra-produto [produto]="item" [(variacao)]="variacao" />

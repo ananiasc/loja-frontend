@@ -33,4 +33,9 @@ describe('BaseService', () => {
     http.expectOne('/items').flush('', { status: 503, statusText: 'Unavailable' });
     expect((erro.mock.calls[0][0] as HttpErrorResponse).status).toBe(503);
   });
+
+  it('repete o parâmetro que é lista', () => {
+    service.get('/items', { cor: ['Preto', 'Azul claro'], promocao: true }).subscribe();
+    http.expectOne('/items?cor=Preto&cor=Azul%20claro&promocao=true').flush([]);
+  });
 });

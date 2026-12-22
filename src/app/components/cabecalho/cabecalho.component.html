@@ -14,19 +14,69 @@
 
   <nav id="menu-principal" aria-label="Principal" [class.aberto]="menuAberto()">
     <ul>
-      <li>
-        <a appLinkVazio>Loja <app-icone nome="seta" /></a>
+      <li #itemLoja class="item-loja">
+        <button
+          type="button"
+          aria-controls="menu-categorias"
+          [attr.aria-expanded]="categoriasAbertas()"
+          (click)="alternarCategorias()"
+        >
+          Loja <app-icone nome="seta" />
+        </button>
+        <ul id="menu-categorias" [class.aberto]="categoriasAbertas()">
+          <li><a routerLink="/loja" (click)="fecharTudo()">Ver tudo</a></li>
+          @for (categoria of categorias(); track categoria.slug) {
+            <li>
+              <a
+                routerLink="/loja"
+                [queryParams]="{ categoria: categoria.slug }"
+                (click)="fecharTudo()"
+                >{{ categoria.nome }}</a
+              >
+            </li>
+          }
+          @if (estadoCategorias() === EstadoCarga.CARREGANDO) {
+            <li class="recado" role="status">Carregando categorias...</li>
+          } @else if (estadoCategorias() === EstadoCarga.ERRO) {
+            <li class="recado" role="alert">Não foi possível carregar as categorias.</li>
+          }
+        </ul>
       </li>
-      <li><a appLinkVazio>Promoções</a></li>
-      <li><a appLinkVazio>Novidades</a></li>
-      <li><a appLinkVazio>Marcas</a></li>
+      <li>
+        <a routerLink="/loja" [queryParams]="{ promocao: true }" (click)="fecharTudo()"
+          >Promoções</a
+        >
+      </li>
+      <li>
+        <a
+          routerLink="/loja"
+          [queryParams]="{ ordem: OrdemProduto.MAIS_RECENTES }"
+          (click)="fecharTudo()"
+          >Novidades</a
+        >
+      </li>
+      <li><a routerLink="/marcas" (click)="fecharTudo()">Marcas</a></li>
     </ul>
   </nav>
 
-  <div id="busca" class="busca" role="search" [class.aberto]="buscaAberta()">
+  <form
+    id="busca"
+    class="busca"
+    role="search"
+    action="/loja"
+    [class.aberto]="buscaAberta()"
+    (submit)="buscar($event, campo.value)"
+  >
     <app-icone nome="busca" />
-    <input type="search" placeholder="Buscar produtos..." aria-label="Buscar produtos" />
-  </div>
+    <input
+      #campo
+      type="search"
+      name="busca"
+      placeholder="Buscar produtos..."
+      aria-label="Buscar produtos"
+      [maxLength]="LIMITE_TEXTO_FILTRO"
+    />
+  </form>
 
   <div class="acoes">
     <button

@@ -3,7 +3,7 @@
   <ul>
     @for (estilo of estilos(); track estilo.slug) {
       <li>
-        <a appLinkVazio>
+        <a routerLink="/loja" [queryParams]="{ estilo: estilo.slug }">
           <h3>{{ estilo.nome }}</h3>
           @if (estilo.imagem; as imagem) {
             <img

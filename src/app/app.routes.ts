@@ -23,6 +23,21 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'loja',
+        loadComponent: () =>
+          import('./components/pagina-listagem/pagina-listagem.component').then(
+            (modulo) => modulo.PaginaListagemComponent,
+          ),
+      },
+      {
+        path: 'marcas',
+        title: 'Marcas | Loja',
+        loadComponent: () =>
+          import('./components/pagina-marcas/pagina-marcas.component').then(
+            (modulo) => modulo.PaginaMarcasComponent,
+          ),
+      },
+      {
         path: '**',
         loadComponent: () =>
           import('./components/nao-encontrado/nao-encontrado.component').then(

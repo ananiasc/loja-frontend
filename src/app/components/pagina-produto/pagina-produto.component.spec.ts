@@ -100,7 +100,12 @@ describe('PaginaProdutoComponent', () => {
       li.textContent!.trim(),
     );
     expect(trilha).toEqual(['Início', 'Loja', 'Camisetas']);
-    expect(elemento().querySelector('.trilha a')!.getAttribute('href')).toBe('/');
+    const links = Array.from(elemento().querySelectorAll('.trilha a'));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/',
+      '/loja',
+      '/loja?categoria=camisetas',
+    ]);
     expect(texto('h1')).toBe('Camiseta estampada');
     expect(elemento().querySelector('app-abas-produto')).not.toBeNull();
     expect(elemento().querySelector('app-reserva-secao h2')!.textContent).toBe(

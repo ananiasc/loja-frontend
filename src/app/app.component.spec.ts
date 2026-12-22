@@ -38,4 +38,13 @@ describe('AppComponent', () => {
       'Página não encontrada',
     );
   });
+
+  it.each([
+    ['/loja?estilo=casual', 'app-pagina-listagem'],
+    ['/marcas', 'app-pagina-marcas'],
+  ])('%s abre dentro do layout', async (endereco, pagina) => {
+    const harness = await RouterTestingHarness.create(endereco);
+    const layout: HTMLElement = harness.fixture.nativeElement;
+    expect(layout.querySelector(`app-layout main ${pagina}`)).not.toBeNull();
+  });
 });

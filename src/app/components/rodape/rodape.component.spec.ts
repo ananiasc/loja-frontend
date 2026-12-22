@@ -39,4 +39,11 @@ describe('RodapeComponent', () => {
     ]);
     expect(pagamentos[0].getAttribute('src')).toBe('/icons/visa.svg');
   });
+
+  it('o logo leva ao início', async () => {
+    const fixture = TestBed.createComponent(RodapeComponent);
+    await fixture.whenStable();
+    const logo = fixture.nativeElement.querySelector('a[aria-label="Loja, início"]');
+    expect(logo.getAttribute('href')).toBe('/');
+  });
 });

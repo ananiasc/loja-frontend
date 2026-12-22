@@ -1,0 +1,32 @@
+<nav aria-label="Paginação">
+  @if (pagina() > 0) {
+    <a class="lado" rel="prev" routerLink="." [queryParams]="destino(pagina() - 1)">
+      <app-icone nome="anterior" /><span>Anterior</span>
+    </a>
+  } @else {
+    <span class="lado inativo"><app-icone nome="anterior" /><span>Anterior</span></span>
+  }
+  <ol>
+    @for (item of itens(); track item.indice) {
+      @if (item.salto) {
+        <li class="salto" aria-hidden="true">…</li>
+      }
+      <li>
+        <a
+          routerLink="."
+          [queryParams]="destino(item.indice)"
+          [attr.aria-label]="'Página ' + (item.indice + 1)"
+          [attr.aria-current]="item.indice === pagina() ? 'page' : null"
+          >{{ item.indice + 1 }}</a
+        >
+      </li>
+    }
+  </ol>
+  @if (pagina() + 1 < totalPaginas()) {
+    <a class="lado" rel="next" routerLink="." [queryParams]="destino(pagina() + 1)">
+      <span>Próxima</span><app-icone nome="proximo" />
+    </a>
+  } @else {
+    <span class="lado inativo"><span>Próxima</span><app-icone nome="proximo" /></span>
+  }
+</nav>

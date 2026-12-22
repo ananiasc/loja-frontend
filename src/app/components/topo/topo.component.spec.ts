@@ -27,6 +27,14 @@ describe('TopoComponent', () => {
     expect(itens[0].textContent).toContain('International Brands');
   });
 
+  it('Comprar agora leva à lista de produtos', async () => {
+    fixture.componentRef.setInput('estado', EstadoCarga.CARREGANDO);
+    await fixture.whenStable();
+    const link = elemento.querySelector('a.botao')!;
+    expect(link.textContent).toBe('Comprar agora');
+    expect(link.getAttribute('href')).toBe('/loja');
+  });
+
   it('pede a foto ao backend com prioridade', async () => {
     fixture.componentRef.setInput('estado', EstadoCarga.CARREGANDO);
     await fixture.whenStable();

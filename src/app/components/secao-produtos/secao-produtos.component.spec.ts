@@ -87,4 +87,13 @@ describe('SecaoProdutosComponent', () => {
     fixture.destroy();
     expect(resposta.observed).toBe(false);
   });
+
+  it.each([
+    ['novidades', 'MAIS_RECENTES'],
+    ['mais-vendidos', 'MAIS_POPULARES'],
+  ])('Ver tudo da seção %s ordena por %s', async (slug, ordem) => {
+    fixture.componentRef.setInput('secao', { ...SECAO, slug });
+    await responder(ITENS);
+    expect(elemento.querySelector('.botao')!.getAttribute('href')).toBe(`/loja?ordem=${ordem}`);
+  });
 });

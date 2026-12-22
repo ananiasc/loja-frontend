@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { OrdemAvaliacao } from '../../interfaces/avaliacao/ordem-avaliacao.enum';
+import { convertToParamMap } from '@angular/router';
+import { lerFiltro } from '../../utils/filtro-url';
 import { BaseService } from '../base/base.service';
 import { ProdutoService } from './produto.service';
 
@@ -41,5 +43,22 @@ describe('ProdutoService', () => {
   it('busca os relacionados', () => {
     service.listarRelacionados('camiseta').subscribe();
     expect(get).toHaveBeenCalledExactlyOnceWith(`${base}/camiseta/relacionados`);
+  });
+
+  it('lista com os filtros, 9 por página, sem mandar os vazios', () => {
+    const filtro = lerFiltro(convertToParamMap({ cor: ['Preto', 'Branco'], promocao: 'true' }));
+    service.listar(filtro).subscribe();
+    expect(get).toHaveBeenCalledExactlyOnceWith(`${environment.baseUrl}/api/produtos`, {
+      cor: ['Preto', 'Branco'],
+      promocao: true,
+      ordem: 'MAIS_POPULARES',
+      pagina: 0,
+      porPagina: 9,
+    });
+  });
+
+  it('busca as opções do painel de filtros', () => {
+    service.buscarOpcoesFiltro().subscribe();
+    expect(get).toHaveBeenCalledExactlyOnceWith(`${environment.baseUrl}/api/produtos/filtros`);
   });
 });

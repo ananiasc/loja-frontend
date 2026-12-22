@@ -130,3 +130,7 @@ button {
     line-height: 58px;
   }
 }
+
+:root:has(dialog[open]) {
+  overflow: hidden;
+}

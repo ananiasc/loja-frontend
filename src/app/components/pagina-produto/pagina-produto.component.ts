@@ -1,16 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import {
-  Component,
-  DestroyRef,
-  OnInit,
-  computed,
-  signal,
-} from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
-import { LinkVazioDirective } from '../../directives/link-vazio/link-vazio.directive';
 import { EstadoCarga } from '../../interfaces/estado/estado-carga.enum';
 import { OfertaDto } from '../../interfaces/produto/oferta.dto';
 import { ProdutoDetalheDto } from '../../interfaces/produto/produto-detalhe.dto';
@@ -20,10 +13,10 @@ import { AbasProdutoComponent } from '../abas-produto/abas-produto.component';
 import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
 import { CompraProdutoComponent } from '../compra-produto/compra-produto.component';
 import { GaleriaProdutoComponent } from '../galeria-produto/galeria-produto.component';
-import { IconeComponent } from '../icone/icone.component';
 import { NaoEncontradoComponent } from '../nao-encontrado/nao-encontrado.component';
 import { ProdutosRelacionadosComponent } from '../produtos-relacionados/produtos-relacionados.component';
 import { ReservaSecaoComponent } from '../reserva-secao/reserva-secao.component';
+import { ItemTrilha, TrilhaComponent } from '../trilha/trilha.component';
 
 @Component({
   selector: 'app-pagina-produto',
@@ -32,12 +25,10 @@ import { ReservaSecaoComponent } from '../reserva-secao/reserva-secao.component'
     AvisoEstadoComponent,
     CompraProdutoComponent,
     GaleriaProdutoComponent,
-    IconeComponent,
     NaoEncontradoComponent,
-    LinkVazioDirective,
     ProdutosRelacionadosComponent,
     ReservaSecaoComponent,
-    RouterLink,
+    TrilhaComponent,
   ],
   templateUrl: './pagina-produto.component.html',
   styleUrl: './pagina-produto.component.scss',
@@ -50,6 +41,20 @@ export class PaginaProdutoComponent implements OnInit {
   protected readonly EstadoCarga = EstadoCarga;
 
   protected readonly oferta = computed<OfertaDto | null>(() => this.variacao() ?? this.produto());
+
+  protected readonly trilha = computed<ItemTrilha[]>(() => {
+    const categoria = this.produto()?.categoria;
+    const base = [
+      { rotulo: 'Início', link: '/' },
+      { rotulo: 'Loja', link: '/loja' },
+    ];
+    return categoria
+      ? [
+          ...base,
+          { rotulo: categoria.nome, link: '/loja', parametros: { categoria: categoria.slug } },
+        ]
+      : base;
+  });
 
   private slug = '';
   private carga?: Subscription;

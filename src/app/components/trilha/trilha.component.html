@@ -1,0 +1,16 @@
+<nav class="trilha" aria-label="Trilha">
+  <ol>
+    @for (item of itens(); track item.rotulo; let ultimo = $last) {
+      <li>
+        @if (item.link) {
+          <a [routerLink]="item.link" [queryParams]="item.parametros">{{ item.rotulo }}</a>
+        } @else {
+          <span [attr.aria-current]="ultimo ? 'page' : null">{{ item.rotulo }}</span>
+        }
+        @if (!ultimo) {
+          <app-icone nome="avancar" />
+        }
+      </li>
+    }
+  </ol>
+</nav>

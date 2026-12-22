@@ -40,11 +40,12 @@ nav,
 nav {
   padding: 8px var(--margem) 16px;
 
-  ul {
+  > ul {
     width: 100%;
   }
 
-  a {
+  a,
+  button {
     display: flex;
     align-items: center;
     gap: 4px;
@@ -56,6 +57,24 @@ nav {
     width: 16px;
     height: 16px;
   }
+}
+
+#menu-categorias {
+  display: none;
+  padding-left: 16px;
+
+  &.aberto {
+    display: block;
+  }
+}
+
+.recado {
+  padding-block: 12px;
+  color: var(--cor-texto-suave);
+}
+
+.item-loja [aria-expanded='true'] app-icone {
+  transform: rotate(180deg);
 }
 
 .busca {
@@ -112,13 +131,35 @@ input {
   nav {
     padding: 0;
 
-    ul {
+    > ul {
       display: flex;
       gap: 24px;
     }
 
-    a {
+    a,
+    button {
       padding-block: 0;
+    }
+  }
+
+  .item-loja {
+    position: relative;
+  }
+
+  #menu-categorias {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: -20px;
+    min-width: 200px;
+    max-height: 70vh;
+    padding: 12px 20px;
+    border-radius: 20px;
+    overflow-y: auto;
+    background: var(--cor-fundo);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 14%);
+
+    a {
+      padding-block: 8px;
     }
   }
 

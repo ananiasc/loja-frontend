@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+ul {
+  display: grid;
+  gap: 4px;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-block: 8px;
+    color: var(--cor-texto-suave);
+    line-height: 22px;
+    text-align: left;
+  }
+
+  [aria-pressed='true'] {
+    color: var(--cor-texto);
+    font-weight: 700;
+  }
+
+  app-icone {
+    width: 16px;
+    height: 16px;
+  }
+}

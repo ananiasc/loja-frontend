@@ -1,0 +1,17 @@
+<div class="conteudo">
+  <app-trilha [itens]="trilha" />
+  <h1 class="titulo">Marcas</h1>
+  @if (estado() === EstadoCarga.PRONTO) {
+    <ul>
+      @for (marca of marcas(); track marca.slug) {
+        <li>
+          <a routerLink="/loja" [queryParams]="{ marca: marca.slug }">
+            <span class="logo"><app-logo-marca [marca]="marca" /></span>
+          </a>
+        </li>
+      }
+    </ul>
+  } @else {
+    <app-aviso-estado assunto="marcas" [estado]="estado()" (tentarNovamente)="carregarMarcas()" />
+  }
+</div>
