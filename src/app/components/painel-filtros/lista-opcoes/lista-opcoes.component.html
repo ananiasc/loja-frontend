@@ -3,11 +3,17 @@
     <li>
       <button
         type="button"
-        [attr.aria-pressed]="opcao.slug === escolhida()"
-        (click)="escolher.emit(opcao.slug)"
+        role="checkbox"
+        [attr.aria-checked]="marcada(opcao.slug)"
+        [disabled]="bloqueada(opcao.slug)"
+        (click)="alternar.emit(opcao.slug)"
       >
+        <span class="caixa">
+          @if (marcada(opcao.slug)) {
+            <app-icone nome="marcado" />
+          }
+        </span>
         {{ opcao.nome }}
-        <app-icone [nome]="opcao.slug === escolhida() ? 'marcado' : 'avancar'" />
       </button>
     </li>
   }

@@ -9,7 +9,7 @@ ul {
   button {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 12px;
     width: 100%;
     padding-block: 8px;
     color: var(--cor-texto-suave);
@@ -17,13 +17,35 @@ ul {
     text-align: left;
   }
 
-  [aria-pressed='true'] {
+  button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  [aria-checked='true'] {
     color: var(--cor-texto);
     font-weight: 700;
+
+    .caixa {
+      border-color: var(--cor-texto);
+      background: var(--cor-texto);
+      color: var(--cor-fundo);
+    }
   }
 
   app-icone {
-    width: 16px;
-    height: 16px;
+    width: 14px;
+    height: 14px;
   }
+}
+
+.caixa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--cor-texto-suave);
+  border-radius: 4px;
 }

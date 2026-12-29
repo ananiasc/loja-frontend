@@ -21,6 +21,7 @@ import { ProdutoDto } from '../../interfaces/produto/produto.dto';
 import { ProdutoService } from '../../services/produto/produto.service';
 import { LARGURA_DESKTOP } from '../../utils/constants';
 import { lerFiltro, montarUrl } from '../../utils/filtro-url';
+import { contemTexto } from '../../utils/lista-texto';
 import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
 import { CardProdutoComponent } from '../card-produto/card-produto.component';
 import { IconeComponent } from '../icone/icone.component';
@@ -68,12 +69,14 @@ export class PaginaListagemComponent implements OnInit {
   protected readonly nomeEscolhido = computed(() => {
     const opcoes = this.opcoes();
     const { categoria, estilo, marca } = this.filtro();
-    return (
-      opcoes?.categorias.find(({ slug }) => slug === categoria)?.nome ??
-      opcoes?.estilos.find(({ slug }) => slug === estilo)?.nome ??
-      opcoes?.marcas.find(({ slug }) => slug === marca)?.nome ??
-      null
-    );
+    const grupos = [
+      { escolhidos: categoria, opcoes: opcoes?.categorias },
+      { escolhidos: estilo, opcoes: opcoes?.estilos },
+      { escolhidos: marca, opcoes: opcoes?.marcas },
+    ];
+    const grupo = grupos.find(({ escolhidos }) => escolhidos.length);
+    if (grupo?.escolhidos.length !== 1) return null;
+    return grupo.opcoes?.find(({ slug }) => contemTexto(grupo.escolhidos, slug))?.nome ?? null;
   });
 
   protected readonly titulo = computed(() => {

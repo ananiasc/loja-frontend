@@ -28,9 +28,9 @@ export const lerFiltro = (parametros: ParamMap): FiltroProdutoDto => {
   const invertido = precoMinimo !== null && precoMaximo !== null && precoMinimo > precoMaximo;
   return {
     busca: limparTexto(parametros.get('busca')),
-    categoria: limparTexto(parametros.get('categoria')),
-    estilo: limparTexto(parametros.get('estilo')),
-    marca: limparTexto(parametros.get('marca')),
+    categoria: lerLista(parametros.getAll('categoria')),
+    estilo: lerLista(parametros.getAll('estilo')),
+    marca: lerLista(parametros.getAll('marca')),
     promocao: parametros.get('promocao') === 'true',
     precoMinimo: invertido ? null : precoMinimo,
     precoMaximo: invertido ? null : precoMaximo,

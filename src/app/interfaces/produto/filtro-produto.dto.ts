@@ -2,9 +2,9 @@ import { OrdemProduto } from './ordem-produto.enum';
 
 export interface FiltroProdutoDto {
   busca: string | null;
-  categoria: string | null;
-  estilo: string | null;
-  marca: string | null;
+  categoria: string[];
+  estilo: string[];
+  marca: string[];
   promocao: boolean;
   precoMinimo: number | null;
   precoMaximo: number | null;

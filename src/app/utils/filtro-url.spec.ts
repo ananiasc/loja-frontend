@@ -4,9 +4,9 @@ import { lerFiltro, montarParametros, montarUrl } from './filtro-url';
 
 const VAZIO = {
   busca: null,
-  categoria: null,
-  estilo: null,
-  marca: null,
+  categoria: [],
+  estilo: [],
+  marca: [],
   promocao: false,
   precoMinimo: null,
   precoMaximo: null,
@@ -28,9 +28,9 @@ describe('filtro-url', () => {
   it('vai e volta da URL com todos os filtros', () => {
     const url = {
       busca: 'polo',
-      categoria: 'camisetas',
-      estilo: 'casual',
-      marca: 'zara',
+      categoria: ['bermudas', 'camisas'],
+      estilo: ['casual', 'festa'],
+      marca: ['zara', 'gucci'],
       promocao: 'true',
       precoMinimo: '80',
       precoMaximo: '199.9',
@@ -63,10 +63,21 @@ describe('filtro-url', () => {
     { pagina: '1.5' },
     { promocao: 'sim' },
     { categoria: '   ' },
+    { estilo: ['', ' '] },
+    { marca: '' },
     { cor: ['', ' '] },
   ])('ignora o valor inválido %o', (parametros) => {
     expect(ler(parametros)).toEqual(VAZIO);
   });
+
+  it.each(['categoria', 'estilo', 'marca', 'cor', 'tamanho'] as const)(
+    '%s aceita um valor só, tira repetidos e corta em 10',
+    (campo) => {
+      const valores = Array.from({ length: 12 }, (_, indice) => `valor-${indice}`);
+      expect(ler({ [campo]: 'valor-0' })[campo]).toEqual(['valor-0']);
+      expect(ler({ [campo]: ['valor-0', ...valores] })[campo]).toEqual(valores.slice(0, 10));
+    },
+  );
 
   it('respeita os limites do contrato', () => {
     const cores = Array.from({ length: 12 }, (_, indice) => `Cor ${indice}`);

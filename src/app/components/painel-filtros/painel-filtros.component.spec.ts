@@ -10,8 +10,14 @@ const OPCOES: OpcoesFiltroDto = {
     { nome: 'Camisetas', slug: 'camisetas' },
     { nome: 'Jeans', slug: 'jeans' },
   ],
-  estilos: [{ nome: 'Casual', slug: 'casual' }],
-  marcas: [{ nome: 'Zara', slug: 'zara' }],
+  estilos: [
+    { nome: 'Casual', slug: 'casual' },
+    { nome: 'Festa', slug: 'festa' },
+  ],
+  marcas: [
+    { nome: 'Zara', slug: 'zara' },
+    { nome: 'Gucci', slug: 'gucci' },
+  ],
   cores: [
     { nome: 'Branco', hex: '#ffffff' },
     { nome: 'Preto', hex: '#000000' },
@@ -52,7 +58,7 @@ describe('PainelFiltrosComponent', () => {
     return campo.value;
   };
   const marcados = () =>
-    Array.from(elemento.querySelectorAll('[aria-pressed="true"]')).map(
+    Array.from(elemento.querySelectorAll('[aria-pressed="true"], [aria-checked="true"]')).map(
       (item) => item.getAttribute('aria-label') ?? item.textContent!.trim(),
     );
 
@@ -67,9 +73,9 @@ describe('PainelFiltrosComponent', () => {
     await clicar('Aplicar filtro');
     expect(aplicar).toHaveBeenCalledExactlyOnceWith({
       ...filtro(),
-      categoria: 'camisetas',
-      estilo: 'casual',
-      marca: 'zara',
+      categoria: ['camisetas'],
+      estilo: ['casual'],
+      marca: ['zara'],
       cor: ['Preto', 'Branco'],
       tamanho: ['M'],
       precoMinimo: 100,
@@ -84,13 +90,31 @@ describe('PainelFiltrosComponent', () => {
     expect(elemento.querySelector('.valores')!.textContent).toContain('R$\u00a0120');
   });
 
-  it('segundo clique desmarca, e categoria troca em vez de somar', async () => {
-    await abrir(filtro({ categoria: 'jeans', cor: 'preto' }));
-    await clicar('Preto');
-    await clicar('Camisetas');
-    expect(marcados()).toEqual(['Camisetas']);
-    await clicar('Camisetas');
+  it.each([
+    ['categoria', 'Camisetas', 'Jeans', ['camisetas', 'jeans']],
+    ['estilo', 'Casual', 'Festa', ['casual', 'festa']],
+    ['marca', 'Zara', 'Gucci', ['zara', 'gucci']],
+    ['cor', 'Branco', 'Preto', ['Branco', 'Preto']],
+    ['tamanho', 'P', 'M', ['P', 'M']],
+  ])('%s soma opções e o segundo clique desmarca', async (campo, primeira, segunda, valores) => {
+    await abrir();
+    await clicar(primeira);
+    await clicar(segunda);
+    expect(marcados()).toEqual([primeira, segunda]);
+    await clicar('Aplicar filtro');
+    expect(aplicar).toHaveBeenLastCalledWith({ ...filtro(), [campo]: valores });
+    await clicar(primeira);
+    expect(marcados()).toEqual([segunda]);
+    await clicar(segunda);
     expect(marcados()).toEqual([]);
+  });
+
+  it('só a caixa marcada tem ícone', async () => {
+    await abrir(filtro({ categoria: 'jeans' }));
+    expect(botao('Jeans').getAttribute('role')).toBe('checkbox');
+    expect(botao('Jeans').querySelector('app-icone')).not.toBeNull();
+    expect(botao('Camisetas').getAttribute('aria-checked')).toBe('false');
+    expect(botao('Camisetas').querySelector('app-icone')).toBeNull();
   });
 
   it('arredonda os limites do preço e não deixa os controles se cruzarem', async () => {
@@ -124,6 +148,17 @@ describe('PainelFiltrosComponent', () => {
     await abrir(filtro({ cor: escolhidas }), { ...OPCOES, cores });
     expect(botao('C10').disabled).toBe(true);
     expect(botao('C0').disabled).toBe(false);
+  });
+
+  it('bloqueia a 11ª categoria', async () => {
+    const categorias = Array.from({ length: 11 }, (_, indice) => ({
+      nome: `Cat ${indice}`,
+      slug: `cat-${indice}`,
+    }));
+    const escolhidas = categorias.slice(0, 10).map(({ slug }) => slug);
+    await abrir(filtro({ categoria: escolhidas }), { ...OPCOES, categorias });
+    expect(botao('Cat 10').disabled).toBe(true);
+    expect(botao('Cat 0').disabled).toBe(false);
   });
 
   it('usa check escuro só nas cores claras', async () => {

@@ -3,13 +3,11 @@ import { FiltroProdutoDto } from '../../interfaces/produto/filtro-produto.dto';
 import { OpcoesFiltroDto } from '../../interfaces/produto/opcoes-filtro.dto';
 import { PrecoPipe } from '../../pipes/preco/preco.pipe';
 import { LIMITE_OPCOES_FILTRO } from '../../utils/constants';
+import { alternarTexto, contemTexto } from '../../utils/lista-texto';
 import { IconeComponent } from '../icone/icone.component';
 import { ListaOpcoesComponent } from './lista-opcoes/lista-opcoes.component';
 
-type CampoUnico = 'categoria' | 'estilo' | 'marca';
-type CampoLista = 'cor' | 'tamanho';
-
-const mesmoTexto = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
+type CampoLista = 'categoria' | 'estilo' | 'marca' | 'cor' | 'tamanho';
 
 @Component({
   selector: 'app-painel-filtros',
@@ -43,21 +41,12 @@ export class PainelFiltrosComponent {
     return { minimo, maximo, de, ate, inicio: posicao(de), fim: posicao(ate) };
   });
 
-  protected escolher(campo: CampoUnico, slug: string): void {
-    this.rascunho.update((atual) => ({ ...atual, [campo]: atual[campo] === slug ? null : slug }));
-  }
-
   protected alternar(campo: CampoLista, valor: string): void {
-    this.rascunho.update((atual) => ({
-      ...atual,
-      [campo]: this.marcado(campo, valor)
-        ? atual[campo].filter((item) => !mesmoTexto(item, valor))
-        : [...atual[campo], valor],
-    }));
+    this.rascunho.update((atual) => ({ ...atual, [campo]: alternarTexto(atual[campo], valor) }));
   }
 
   protected marcado(campo: CampoLista, valor: string): boolean {
-    return this.rascunho()[campo].some((item) => mesmoTexto(item, valor));
+    return contemTexto(this.rascunho()[campo], valor);
   }
 
   protected bloqueado(campo: CampoLista, valor: string): boolean {

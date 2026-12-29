@@ -11,7 +11,10 @@ import { ProdutoService } from '../../services/produto/produto.service';
 import { PaginaListagemComponent } from './pagina-listagem.component';
 
 const OPCOES: OpcoesFiltroDto = {
-  categorias: [{ nome: 'Camisetas', slug: 'camisetas' }],
+  categorias: [
+    { nome: 'Camisetas', slug: 'camisetas' },
+    { nome: 'Jeans', slug: 'jeans' },
+  ],
   estilos: [{ nome: 'Casual', slug: 'casual' }],
   marcas: [{ nome: 'Zara', slug: 'zara' }],
   cores: [{ nome: 'Preto', hex: '#000000' }],
@@ -92,6 +95,8 @@ describe('PaginaListagemComponent', () => {
     ['/loja?categoria=camisetas', 'Camisetas', 'Camisetas | Loja', ['Início', 'Loja', 'Camisetas']],
     ['/loja?estilo=casual', 'Casual', 'Casual | Loja', ['Início', 'Loja', 'Casual']],
     ['/loja?marca=zara', 'Zara', 'Zara | Loja', ['Início', 'Loja', 'Zara']],
+    ['/loja?categoria=camisetas&categoria=jeans', 'Loja', 'Loja', ['Início', 'Loja']],
+    ['/loja?categoria=camisetas&categoria=jeans&estilo=casual', 'Loja', 'Loja', ['Início', 'Loja']],
     ['/loja?estilo=nao-existe', 'Loja', 'Loja', ['Início', 'Loja']],
   ])('%s tem o título %s', async (endereco, titulo, aba, trilha) => {
     await abrir(endereco);
@@ -104,13 +109,22 @@ describe('PaginaListagemComponent', () => {
   it('a URL vira filtro e aparece marcada no painel', async () => {
     await abrir('/loja?estilo=casual&cor=Preto&tamanho=M&precoMinimo=100&pagina=1');
     expect(ultimoFiltro()).toMatchObject({
-      estilo: 'casual',
+      estilo: ['casual'],
       cor: ['Preto'],
       tamanho: ['M'],
       precoMinimo: 100,
       pagina: 1,
     });
-    expect(elemento().querySelectorAll('app-painel-filtros [aria-pressed="true"]').length).toBe(3);
+    expect(elemento().querySelectorAll('app-painel-filtros [aria-pressed="true"]').length).toBe(2);
+    expect(elemento().querySelectorAll('app-painel-filtros [aria-checked="true"]').length).toBe(1);
+  });
+
+  it('várias categorias repetem o parâmetro na URL', async () => {
+    await abrir('/loja?categoria=camisetas');
+    await clicar('app-lista-opcoes li:nth-child(2) button');
+    await clicar('.aplicar');
+    expect(url()).toBe('/loja?categoria=camisetas&categoria=jeans');
+    expect(ultimoFiltro().categoria).toEqual(['camisetas', 'jeans']);
   });
 
   it('o filtro vira URL, mantém busca e ordem e volta à primeira página', async () => {

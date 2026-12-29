@@ -2,8 +2,8 @@
   <div class="grupo" role="group" aria-label="Categorias">
     <app-lista-opcoes
       [opcoes]="opcoes().categorias"
-      [escolhida]="rascunho().categoria"
-      (escolher)="escolher('categoria', $event)"
+      [marcadas]="rascunho().categoria"
+      (alternar)="alternar('categoria', $event)"
     />
   </div>
 }
@@ -96,8 +96,8 @@
     <summary>Estilo <app-icone nome="seta" /></summary>
     <app-lista-opcoes
       [opcoes]="opcoes().estilos"
-      [escolhida]="rascunho().estilo"
-      (escolher)="escolher('estilo', $event)"
+      [marcadas]="rascunho().estilo"
+      (alternar)="alternar('estilo', $event)"
     />
   </details>
 }
@@ -107,8 +107,8 @@
     <summary>Marca <app-icone nome="seta" /></summary>
     <app-lista-opcoes
       [opcoes]="opcoes().marcas"
-      [escolhida]="rascunho().marca"
-      (escolher)="escolher('marca', $event)"
+      [marcadas]="rascunho().marca"
+      (alternar)="alternar('marca', $event)"
     />
   </details>
 }
