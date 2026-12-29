@@ -21,11 +21,12 @@ const SECOES: SecaoDto[] = [
 
 const INSTITUCIONAL = {
   estatisticas: [{ valor: '200+', rotulo: 'International Brands' }],
-  marcas: [{ nome: 'Zara', logo: null }],
+  marcas: [{ nome: 'Zara', slug: 'zara', logo: null }],
 };
 
 const produto = (id: number): ProdutoDto => ({
   id,
+  slug: `produto-${id}`,
   nome: `Produto ${id}`,
   descricao: null,
   preco: 120,

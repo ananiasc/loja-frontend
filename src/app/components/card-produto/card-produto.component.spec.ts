@@ -5,6 +5,7 @@ import { CardProdutoComponent } from './card-produto.component';
 
 const PRODUTO: ProdutoDto = {
   id: 1,
+  slug: 'skinny-fit-jeans',
   nome: 'Skinny Fit Jeans',
   descricao: null,
   preco: 240,
@@ -31,6 +32,11 @@ describe('CardProdutoComponent', () => {
     expect(elemento.querySelector('.precos')!.textContent).toContain('R$\u00a0240');
     expect(elemento.querySelector('s')!.textContent).toBe('R$\u00a0260');
     expect(elemento.querySelector('.desconto')!.textContent).toBe('-8%');
+  });
+
+  it('leva à página do produto pelo slug', async () => {
+    const link = (await renderizar()).querySelector('h3 a')!;
+    expect(link.getAttribute('href')).toBe('/produto/skinny-fit-jeans');
   });
 
   it('carrega a imagem da API só quando necessário', async () => {

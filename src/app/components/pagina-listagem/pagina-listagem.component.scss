@@ -1,0 +1,209 @@
+:host {
+  display: block;
+  padding-bottom: 50px;
+}
+
+.corpo {
+  margin-top: 20px;
+}
+
+.filtros {
+  width: 100%;
+  max-width: none;
+  max-height: calc(100dvh - 60px);
+  margin: auto 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+
+  &::backdrop {
+    background: rgb(0 0 0 / 40%);
+  }
+}
+
+.painel {
+  padding: 20px;
+}
+
+.cabeca-filtros {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  color: var(--cor-texto-suave);
+
+  h2 {
+    color: var(--cor-texto);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 27px;
+  }
+}
+
+.so-mobile {
+  display: flex;
+}
+
+.so-desktop {
+  display: none;
+}
+
+.aviso-filtros {
+  min-height: 400px;
+}
+
+.cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.contagem {
+  flex: 1;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.ordem {
+  display: flex;
+  order: 1;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+}
+
+select {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--cor-texto);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.abrir {
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--cor-painel);
+
+  app-icone {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 14px;
+  margin-top: 20px;
+}
+
+app-paginacao {
+  margin-top: 24px;
+}
+
+.aviso,
+.vazia {
+  min-height: 480px;
+  margin-top: 20px;
+}
+
+.vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  color: var(--cor-texto-suave);
+  text-align: center;
+}
+
+.limpar {
+  width: 218px;
+  height: 48px;
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+}
+
+@media (min-width: 768px) {
+  .grade {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  :host {
+    padding-bottom: 80px;
+  }
+
+  .corpo {
+    display: grid;
+    grid-template-columns: 295px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .filtros {
+    position: static;
+    display: block;
+    max-height: none;
+    margin: 0;
+    border: 1px solid rgb(0 0 0 / 10%);
+    border-radius: 20px;
+  }
+
+  .painel {
+    padding: 20px 24px;
+  }
+
+  .so-mobile {
+    display: none;
+  }
+
+  .so-desktop {
+    display: inline-flex;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 43px;
+  }
+
+  .contagem {
+    font-size: 16px;
+    text-align: right;
+  }
+
+  .ordem {
+    order: 0;
+    width: auto;
+    font-size: 16px;
+  }
+
+  .grade {
+    gap: 36px 20px;
+    margin-top: 16px;
+  }
+
+  app-paginacao {
+    margin-top: 32px;
+  }
+}

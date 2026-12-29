@@ -2,7 +2,7 @@ import { Component, DestroyRef, OnInit, computed, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EstadoCarga } from '../../interfaces/estado/estado-carga.enum';
 import { EstatisticaDto } from '../../interfaces/institucional/estatistica.dto';
-import { MarcaDto } from '../../interfaces/institucional/marca.dto';
+import { MarcaDto } from '../../interfaces/marca/marca.dto';
 import { SecaoDto } from '../../interfaces/secao/secao.dto';
 import { TipoSecao } from '../../interfaces/secao/tipo-secao.enum';
 import { InstitucionalService } from '../../services/institucional/institucional.service';

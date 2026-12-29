@@ -14,14 +14,14 @@
     }
   </div>
   <h3>
-    <a appLinkVazio>{{ item.nome }}</a>
+    <a [routerLink]="['/produto', item.slug]">{{ item.nome }}</a>
   </h3>
   <app-estrelas [nota]="item.nota" [mostrarValor]="true" />
   <p class="precos">
-    <span>{{ item.preco | currency: moeda : 'symbol' : formato(item.preco) }}</span>
+    <span>{{ item.preco | preco }}</span>
     @if (item.precoOriginal; as original) {
       <span class="so-leitor">Preço original:</span>
-      <s>{{ original | currency: moeda : 'symbol' : formato(original) }}</s>
+      <s>{{ original | preco }}</s>
     }
     @if (item.percentualDesconto; as desconto) {
       <span class="desconto">-{{ desconto }}%</span>

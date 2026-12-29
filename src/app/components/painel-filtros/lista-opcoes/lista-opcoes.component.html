@@ -1,0 +1,20 @@
+<ul>
+  @for (opcao of opcoes(); track opcao.slug) {
+    <li>
+      <button
+        type="button"
+        role="checkbox"
+        [attr.aria-checked]="marcada(opcao.slug)"
+        [disabled]="bloqueada(opcao.slug)"
+        (click)="alternar.emit(opcao.slug)"
+      >
+        <span class="caixa">
+          @if (marcada(opcao.slug)) {
+            <app-icone nome="marcado" />
+          }
+        </span>
+        {{ opcao.nome }}
+      </button>
+    </li>
+  }
+</ul>

@@ -10,8 +10,8 @@ describe('FaixaMarcasComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(FaixaMarcasComponent);
     fixture.componentRef.setInput('marcas', [
-      { nome: 'Versace', logo: 'versace.svg' },
-      { nome: 'Zara', logo: null },
+      { nome: 'Versace', slug: 'versace', logo: 'versace.svg' },
+      { nome: 'Zara', slug: 'zara', logo: null },
     ]);
     elemento = fixture.nativeElement;
   });
@@ -22,6 +22,7 @@ describe('FaixaMarcasComponent', () => {
     const [versace, zara] = Array.from(elemento.querySelectorAll('li'));
     const logo = versace.querySelector('img')!;
     expect(logo.getAttribute('src')).toBe(`${environment.baseUrl}/imagens/versace.svg`);
+    expect(versace.querySelector('a')!.getAttribute('href')).toBe('/loja?marca=versace');
     expect(logo.alt).toBe('Versace');
     expect(zara.querySelector('img')).toBeNull();
     expect(zara.textContent!.trim()).toBe('Zara');

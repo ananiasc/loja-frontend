@@ -1,0 +1,19 @@
+@if (estado() !== EstadoCarga.VAZIO) {
+  <section aria-labelledby="titulo-relacionados">
+    <h2 id="titulo-relacionados" class="titulo titulo-secao">Você também pode gostar</h2>
+    @if (estado() === EstadoCarga.PRONTO) {
+      <ul>
+        @for (produto of produtos(); track produto.id) {
+          <li><app-card-produto [produto]="produto" /></li>
+        }
+      </ul>
+    } @else {
+      <app-aviso-estado
+        class="aviso"
+        assunto="produtos relacionados"
+        [estado]="estado()"
+        (tentarNovamente)="carregarRelacionados()"
+      />
+    }
+  </section>
+}

@@ -1,16 +1,18 @@
-import { Component, DestroyRef, OnInit, input, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, input, computed, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { LinkVazioDirective } from '../../directives/link-vazio/link-vazio.directive';
+import { RouterLink } from '@angular/router';
 import { EstadoCarga } from '../../interfaces/estado/estado-carga.enum';
+import { OrdemProduto } from '../../interfaces/produto/ordem-produto.enum';
 import { ProdutoDto } from '../../interfaces/produto/produto.dto';
 import { SecaoDto } from '../../interfaces/secao/secao.dto';
 import { SecaoService } from '../../services/secao/secao.service';
+import { SECAO_NOVIDADES } from '../../utils/constants';
 import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
 import { CardProdutoComponent } from '../card-produto/card-produto.component';
 
 @Component({
   selector: 'app-secao-produtos',
-  imports: [AvisoEstadoComponent, CardProdutoComponent, LinkVazioDirective],
+  imports: [AvisoEstadoComponent, CardProdutoComponent, RouterLink],
   templateUrl: './secao-produtos.component.html',
   styleUrl: './secao-produtos.component.scss',
 })
@@ -20,6 +22,12 @@ export class SecaoProdutosComponent implements OnInit {
   protected readonly produtos = signal<ProdutoDto[]>([]);
   protected readonly estado = signal(EstadoCarga.CARREGANDO);
   protected readonly EstadoCarga = EstadoCarga;
+
+  protected readonly ordem = computed(() =>
+    this.secao().slug === SECAO_NOVIDADES
+      ? OrdemProduto.MAIS_RECENTES
+      : OrdemProduto.MAIS_POPULARES,
+  );
 
   constructor(
     private readonly secaoService: SecaoService,

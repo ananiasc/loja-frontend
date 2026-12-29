@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { FalhaImagemDirective } from '../../directives/falha-imagem/falha-imagem.directive';
-import { LinkVazioDirective } from '../../directives/link-vazio/link-vazio.directive';
 import { EstadoCarga } from '../../interfaces/estado/estado-carga.enum';
 import { EstiloDto } from '../../interfaces/estilo/estilo.dto';
 import { SecaoDto } from '../../interfaces/secao/secao.dto';
@@ -11,7 +11,7 @@ import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
 
 @Component({
   selector: 'app-secao-estilos',
-  imports: [AvisoEstadoComponent, FalhaImagemDirective, LinkVazioDirective, UrlImagemPipe],
+  imports: [AvisoEstadoComponent, FalhaImagemDirective, RouterLink, UrlImagemPipe],
   templateUrl: './secao-estilos.component.html',
   styleUrl: './secao-estilos.component.scss',
 })

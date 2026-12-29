@@ -29,8 +29,9 @@ li {
   text-transform: uppercase;
 }
 
-img {
-  width: auto;
+a {
+  display: flex;
+  align-items: center;
   height: 100%;
 }
 

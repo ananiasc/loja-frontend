@@ -1,0 +1,113 @@
+<div class="conteudo">
+  <app-trilha [itens]="trilha()" />
+  <div class="corpo">
+    <dialog
+      #gaveta
+      id="filtros"
+      class="filtros"
+      aria-labelledby="titulo-filtros"
+      [attr.role]="gavetaAberta() ? null : 'region'"
+      (close)="gavetaAberta.set(false)"
+      (click)="fecharNoFundo($event)"
+    >
+      <div class="painel">
+        <div class="cabeca-filtros">
+          <h2 id="titulo-filtros">Filtros</h2>
+          <app-icone class="so-desktop" nome="filtro" />
+          <button
+            type="button"
+            class="so-mobile"
+            aria-label="Fechar filtros"
+            (click)="fecharGaveta()"
+          >
+            <app-icone nome="fechar" />
+          </button>
+        </div>
+        @if (opcoes(); as opcoes) {
+          <app-painel-filtros [opcoes]="opcoes" [filtro]="filtro()" (aplicar)="aplicar($event)" />
+        } @else {
+          <app-aviso-estado
+            class="aviso-filtros"
+            assunto="os filtros"
+            [estado]="estadoOpcoes()"
+            (tentarNovamente)="carregarOpcoes()"
+          />
+        }
+      </div>
+    </dialog>
+
+    <section class="resultado" aria-labelledby="titulo-listagem">
+      <div class="cabeca">
+        <h1 id="titulo-listagem">{{ titulo() }}</h1>
+        <p class="contagem" role="status">
+          @if (estado() === EstadoCarga.PRONTO && intervalo(); as item) {
+            Mostrando {{ item.de }}–{{ item.ate }} de {{ item.total }}
+            {{ item.total === 1 ? 'produto' : 'produtos' }}
+            @if (filtro().busca; as busca) {
+              para “{{ busca }}”
+            }
+          }
+        </p>
+        <label class="ordem">
+          <span>Ordenar por:</span>
+          <select #seletor (change)="ordenar(seletor.value)">
+            @for (opcao of ordens; track opcao.valor) {
+              <option [value]="opcao.valor" [selected]="opcao.valor === filtro().ordem">
+                {{ opcao.rotulo }}
+              </option>
+            }
+          </select>
+        </label>
+        <button
+          type="button"
+          class="so-mobile abrir"
+          aria-label="Abrir filtros"
+          aria-controls="filtros"
+          aria-haspopup="dialog"
+          (click)="abrirGaveta()"
+        >
+          <app-icone nome="filtro" />
+        </button>
+      </div>
+
+      @switch (estado()) {
+        @case (EstadoCarga.PRONTO) {
+          <h2 class="so-leitor">Produtos</h2>
+          <ul class="grade">
+            @for (produto of pagina()?.content; track produto.id) {
+              <li><app-card-produto [produto]="produto" /></li>
+            }
+          </ul>
+          @if (pagina()?.page; as page) {
+            @if (page.totalPages > 1) {
+              <app-paginacao
+                [pagina]="page.number"
+                [totalPaginas]="page.totalPages"
+                [parametros]="parametros()"
+              />
+            }
+          }
+        }
+        @case (EstadoCarga.VAZIO) {
+          <div class="vazia">
+            <p>
+              Nenhum produto encontrado
+              @if (filtro().busca; as busca) {
+                para “{{ busca }}”
+              }
+            </p>
+            <a class="botao limpar" routerLink="/loja">Limpar filtros</a>
+          </div>
+        }
+        @default {
+          <app-aviso-estado
+            class="aviso"
+            assunto="os produtos"
+            [estado]="estado()"
+            (tentarNovamente)="carregarProdutos()"
+          />
+        }
+      }
+    </section>
+  </div>
+</div>

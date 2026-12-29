@@ -1,13 +1,13 @@
 import { Component, input, output } from '@angular/core';
-import { FalhaImagemDirective } from '../../directives/falha-imagem/falha-imagem.directive';
+import { RouterLink } from '@angular/router';
 import { EstadoCarga } from '../../interfaces/estado/estado-carga.enum';
-import { MarcaDto } from '../../interfaces/institucional/marca.dto';
-import { UrlImagemPipe } from '../../pipes/url-imagem/url-imagem.pipe';
+import { MarcaDto } from '../../interfaces/marca/marca.dto';
 import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
+import { LogoMarcaComponent } from '../logo-marca/logo-marca.component';
 
 @Component({
   selector: 'app-faixa-marcas',
-  imports: [AvisoEstadoComponent, FalhaImagemDirective, UrlImagemPipe],
+  imports: [AvisoEstadoComponent, LogoMarcaComponent, RouterLink],
   templateUrl: './faixa-marcas.component.html',
   styleUrl: './faixa-marcas.component.scss',
 })

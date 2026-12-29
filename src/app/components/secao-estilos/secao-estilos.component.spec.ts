@@ -52,6 +52,7 @@ describe('SecaoEstilosComponent', () => {
     await responder(ITENS);
     const [casual, formal] = Array.from(elemento.querySelectorAll('li'));
     expect(casual.querySelector('h3')!.textContent).toBe('Casual');
+    expect(casual.querySelector('a')!.getAttribute('href')).toBe('/loja?estilo=casual');
     expect(casual.querySelector('img')!.getAttribute('src')).toBe(
       `${environment.baseUrl}/imagens/casual.avif`,
     );

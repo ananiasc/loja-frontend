@@ -1,7 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { FalhaImagemDirective } from '../../directives/falha-imagem/falha-imagem.directive';
-import { LinkVazioDirective } from '../../directives/link-vazio/link-vazio.directive';
 import { EstadoCarga } from '../../interfaces/estado/estado-carga.enum';
 import { EstatisticaDto } from '../../interfaces/institucional/estatistica.dto';
 import { UrlImagemPipe } from '../../pipes/url-imagem/url-imagem.pipe';
@@ -13,8 +13,8 @@ import { AvisoEstadoComponent } from '../aviso-estado/aviso-estado.component';
   imports: [
     AvisoEstadoComponent,
     FalhaImagemDirective,
-    LinkVazioDirective,
     NgOptimizedImage,
+    RouterLink,
     UrlImagemPipe,
   ],
   templateUrl: './topo.component.html',

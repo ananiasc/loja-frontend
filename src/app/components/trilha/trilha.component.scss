@@ -1,0 +1,56 @@
+:host {
+  display: block;
+}
+
+.trilha {
+  padding-top: 20px;
+  border-top: 1px solid rgb(0 0 0 / 10%);
+}
+
+ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  line-height: 19px;
+
+  &:last-child {
+    color: var(--cor-texto);
+  }
+}
+
+app-icone {
+  width: 14px;
+  height: 14px;
+}
+
+@media (min-width: 1024px) {
+  .trilha {
+    padding-top: 24px;
+  }
+
+  ol,
+  li {
+    gap: 12px;
+  }
+
+  li {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  app-icone {
+    width: 16px;
+    height: 16px;
+  }
+}

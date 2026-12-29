@@ -14,6 +14,7 @@ const SECAO: SecaoDto = {
 
 const ITENS: ProdutoDto[] = [1, 2].map((id) => ({
   id,
+  slug: `produto-${id}`,
   nome: `Produto ${id}`,
   descricao: null,
   preco: 120,
@@ -85,5 +86,14 @@ describe('SecaoProdutosComponent', () => {
     expect(resposta.observed).toBe(true);
     fixture.destroy();
     expect(resposta.observed).toBe(false);
+  });
+
+  it.each([
+    ['novidades', 'MAIS_RECENTES'],
+    ['mais-vendidos', 'MAIS_POPULARES'],
+  ])('Ver tudo da seção %s ordena por %s', async (slug, ordem) => {
+    fixture.componentRef.setInput('secao', { ...SECAO, slug });
+    await responder(ITENS);
+    expect(elemento.querySelector('.botao')!.getAttribute('href')).toBe(`/loja?ordem=${ordem}`);
   });
 });

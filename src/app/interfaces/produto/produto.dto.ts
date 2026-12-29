@@ -2,6 +2,7 @@ import { CategoriaDto } from './categoria.dto';
 
 export interface ProdutoDto {
   id: number;
+  slug: string;
   nome: string;
   descricao: string | null;
   preco: number;

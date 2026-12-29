@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { LinkVazioDirective } from '../../directives/link-vazio/link-vazio.directive';
 
 @Component({
   selector: 'app-rodape',
-  imports: [LinkVazioDirective],
+  imports: [LinkVazioDirective, RouterLink],
   templateUrl: './rodape.component.html',
   styleUrl: './rodape.component.scss',
 })

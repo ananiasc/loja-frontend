@@ -1,0 +1,26 @@
+@let item = produto();
+@if (naoEncontrado()) {
+  <app-nao-encontrado />
+} @else if (item) {
+  <div class="conteudo">
+    <app-trilha [itens]="trilha()" />
+    <div class="principal">
+      <app-galeria-produto [imagens]="oferta()?.imagens ?? []" [nome]="item.nome" />
+      <app-compra-produto [produto]="item" [(variacao)]="variacao" />
+    </div>
+    <app-abas-produto [produto]="item" />
+  </div>
+  @defer (on viewport) {
+    <app-produtos-relacionados [slug]="item.slug" />
+  } @placeholder {
+    <app-reserva-secao class="reserva" titulo="Você também pode gostar" />
+  }
+} @else {
+  <div class="aviso conteudo">
+    <app-aviso-estado
+      assunto="o produto"
+      [estado]="estado()"
+      (tentarNovamente)="carregarProduto()"
+    />
+  </div>
+}

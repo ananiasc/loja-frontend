@@ -1,0 +1,226 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+h1 {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+app-estrelas {
+  --tamanho: 18px;
+  --intervalo: 5px;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.precos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+s {
+  color: rgb(0 0 0 / 30%);
+}
+
+.desconto {
+  padding: 6px 14px;
+  border-radius: 62px;
+  background: var(--cor-desconto-fundo);
+  color: var(--cor-desconto);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.descricao {
+  margin-top: 20px;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+fieldset {
+  margin: 24px 0 0;
+  padding: 24px 0 0;
+  border: 0;
+  border-top: 1px solid rgb(0 0 0 / 10%);
+}
+
+legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  clear: both;
+  padding-top: 16px;
+}
+
+.cores button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 50%;
+  color: #fff;
+
+  app-icone {
+    width: 16px;
+    height: 16px;
+    filter: drop-shadow(0 0 1px rgb(0 0 0 / 60%));
+  }
+}
+
+.tamanhos button {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 62px;
+  background: var(--cor-painel);
+  color: var(--cor-texto-suave);
+  font-size: 14px;
+  line-height: 19px;
+
+  &.escolhido {
+    background: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-weight: 500;
+  }
+
+  &:disabled {
+    color: rgb(0 0 0 / 25%);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+}
+
+.compra {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(0 0 0 / 10%);
+}
+
+.quantidade {
+  display: flex;
+  flex: 0 0 110px;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 62px;
+  background: var(--cor-painel);
+
+  button {
+    display: flex;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+  }
+
+  app-icone {
+    width: 18px;
+    height: 18px;
+  }
+
+  output {
+    font-size: 14px;
+    font-weight: 500;
+  }
+}
+
+.adicionar {
+  flex: 1;
+  height: 44px;
+  background: var(--cor-texto);
+  color: var(--cor-fundo);
+  font-size: 14px;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  app-estrelas {
+    --tamanho: 22.6px;
+    --intervalo: 6.5px;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .precos {
+    gap: 4px 12px;
+    margin-top: 14px;
+    font-size: 32px;
+    line-height: 43px;
+  }
+
+  .descricao {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  legend {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .tamanhos button {
+    height: 46px;
+    padding: 0 24px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .compra {
+    gap: 20px;
+  }
+
+  .quantidade {
+    flex-basis: 170px;
+    height: 52px;
+    padding: 0 20px;
+
+    app-icone {
+      width: 20px;
+      height: 20px;
+    }
+
+    output {
+      font-size: 16px;
+    }
+  }
+
+  .adicionar {
+    height: 52px;
+    font-size: 16px;
+  }
+}
